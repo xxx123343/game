@@ -56,6 +56,14 @@
     .instructions { margin:13px 0 0; text-align:center; color:#405a77; font-size:14px; font-weight:650; }
     .joy { position:absolute; bottom:14px; left:14px; width:102px; height:102px; border:2px solid #fff; border-radius:50%; background:#223d7688; touch-action:none; user-select:none; }
     .stick { pointer-events:none; position:absolute; top:50%; left:50%; margin:-20px; width:40px; height:40px; border:2px solid white; border-radius:50%; background:#7a95ff; box-shadow:0 4px 10px #15264e77; }
+    .combat-hud { position:absolute; z-index:1; top:12px; left:12px; display:flex; flex-direction:column; gap:5px; min-width:116px; padding:8px 10px; border-radius:11px; background:#201b45e8; color:white; font-size:13px; font-weight:800; pointer-events:none; }
+    .health-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .health-meter { --health:100%; height:9px; border-radius:5px; background:#ffffff42; overflow:hidden; }
+    .health-meter::before { content:''; display:block; width:var(--health); height:100%; background:#73f2a6; }
+    .health-meter.low::before { background:#ff707f; }
+    .fire { position:absolute; bottom:22px; right:18px; width:70px; height:70px; border:2px solid #fff; border-radius:50%; background:#9d224b; color:white; font-weight:900; touch-action:manipulation; user-select:none; }
+    .fire:active { background:#d03766; }
+    .veil { z-index:2; }
     .pad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,38px); justify-content:center; gap:4px; margin-top:11px; }
     .pad button { border:0; border-radius:8px; color:#263da9; background:#e6edff; font-weight:950; touch-action:manipulation; }
     .pad button:first-child { grid-column:2; }
@@ -88,7 +96,7 @@
           </button>
           <button class="tile" type="button" data-game="world">
             <span class="cover"><canvas id="worldCover" width="800" height="400" aria-hidden="true"></canvas></span>
-            <span class="tile-footer"><span><strong>3D 方块试炼</strong><small>探索 · 收集水晶</small></span><span class="play" aria-hidden="true">▶</span></span>
+            <span class="tile-footer"><span><strong>3D 方块试炼</strong><small>第一人称 · 方块对战</small></span><span class="play" aria-hidden="true">▶</span></span>
           </button>
         </div>
       </section>
@@ -104,6 +112,11 @@
       <div class="stage" id="stage">
         <canvas id="gameCanvas" aria-label="游戏画面"></canvas>
         <div class="joy" id="joy" role="group" aria-label="移动摇杆" hidden><span class="stick" id="stick"></span></div>
+        <div class="combat-hud" id="combatHud" hidden>
+          <div class="health-row"><span>生命</span><span id="healthValue">5 / 5</span></div>
+          <div class="health-meter" id="healthMeter" role="meter" aria-label="玩家生命" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5"></div>
+        </div>
+        <button class="fire" id="fire" type="button" hidden>开火</button>
         <div class="veil" id="veil" hidden><div class="veil-body"><p id="message"></p><button class="primary" id="action" type="button">开始游戏</button></div></div>
       </div>
       <div class="pad" id="pad" role="group" aria-label="方向控制" hidden>
@@ -121,7 +134,7 @@
     const byId = id => document.getElementById(id);
     const ui = Object.fromEntries([
       'lobby','player','stage','gameTitle','score','veil','message','action',
-      'gameCanvas','pad','joy','stick','instructions','fullscreen'
+      'gameCanvas','pad','joy','stick','instructions','fullscreen','combatHud','healthValue','healthMeter','fire'
     ].map(id => [id, byId(id)]));
     const context = ui.gameCanvas.getContext('2d');
     const tiles = [...document.querySelectorAll('[data-game]')];
@@ -135,7 +148,24 @@
     const gridSize = 19;
     const arenaSize = 22;
     const obstacles = [[4,5,3,3,1.6],[12,4,4,2,1.5],[17,8,2,4,2],[7,12,4,2,1.2],[3,17,2,2,1.8],[13,16,4,3,2]];
-    const gemSpots = [[4,3],[10,5],[18,4],[15,9],[4,13],[19,16],[9,19],[16,20]];
+    const patrolRoutes = [
+      [[4,3],[6,3],[6,2],[4,2]],
+      [[10.5,5],[8.5,5],[8.5,7],[10.5,7]],
+      [[18,4],[20,4],[20,6.5],[18,6.5]],
+      [[15,9],[13,9],[13,11],[15,11]],
+      [[4,13],[6,13],[6,15],[4,15]],
+      [[19,16],[21,16],[21,18],[19,18]],
+      [[9,19],[11,19],[11,17],[9,17]],
+      [[16,20],[14,20],[14,21.4],[16,21.4]]
+    ];
+    const eyeHeight = 1.55;
+    const maxHealth = 5;
+    const enemyHealth = 2;
+    const actorRadius = .34;
+    const makeEnemies = () => patrolRoutes.map((route,i) => {
+      const [x,z] = route[0];
+      return {x,z,route,nextWaypoint:1,hp:enemyHealth,windup:0,cooldown:1.2+i*.26,hitFlash:0};
+    });
     const joystick = {id:null,x:0,z:0};
     let active = '', status = 'ready', snake, world, lastTime = 0, snakeTime = 0, swipe;
     let best = 0;
@@ -262,51 +292,183 @@
     }
 
     function newWorld() {
-      world = {x:10.5,z:9.5,angle:0,gems:gemSpots.map(([x,z]) => ({x,z,collected:false})),count:0};
+      world = {x:10.5,z:9.5,yaw:0,pitch:.06,hp:maxHealth,enemies:makeEnemies(),shots:[],remaining:patrolRoutes.length,
+        cooldown:0,muzzle:0,hitMarker:0,damageFlash:0};
     }
 
-    function canMove(x,z) {
-      const radius = .34;
+    function canMove(x,z,movingEnemy = null) {
+      const radius = actorRadius;
       return x >= radius && x <= arenaSize-radius && z >= radius && z <= arenaSize-radius &&
-        !obstacles.some(([a,b,w,d]) => x > a-radius && x < a+w+radius && z > b-radius && z < b+d+radius);
+        !obstacles.some(([a,b,w,d]) => x > a-radius && x < a+w+radius && z > b-radius && z < b+d+radius) &&
+        (!movingEnemy || Math.hypot(x-world.x,z-world.z) >= radius*2) &&
+        !world.enemies.some(enemy => enemy !== movingEnemy && enemy.hp > 0 && Math.hypot(x-enemy.x,z-enemy.z) < radius*2);
+    }
+
+    function patrol(enemy,dt) {
+      const [targetX,targetZ] = enemy.route[enemy.nextWaypoint];
+      const dx = targetX-enemy.x, dz = targetZ-enemy.z;
+      const distance = Math.hypot(dx,dz);
+      const travel = dt*1.45;
+      const fraction = distance <= travel ? 1 : travel/distance;
+      const x = enemy.x+dx*fraction, z = enemy.z+dz*fraction;
+      if (!canMove(x,z,enemy)) return;
+      enemy.x = x;
+      enemy.z = z;
+      if (fraction === 1) enemy.nextWaypoint = (enemy.nextWaypoint+1)%enemy.route.length;
+    }
+
+    // Return the first intersection with an axis-aligned box inside the game world.
+    function rayBox(origin, direction, min, max, limit) {
+      let near = 0, far = limit;
+      for (let axis = 0; axis < 3; axis++) {
+        const component = direction[axis];
+        if (Math.abs(component) < 1e-8) {
+          if (origin[axis] < min[axis] || origin[axis] > max[axis]) return Infinity;
+          continue;
+        }
+        const a = (min[axis]-origin[axis])/component;
+        const b = (max[axis]-origin[axis])/component;
+        near = Math.max(near,Math.min(a,b));
+        far = Math.min(far,Math.max(a,b));
+        if (near > far) return Infinity;
+      }
+      return near;
+    }
+
+    function nearestCover(origin, direction, limit) {
+      return obstacles.reduce((nearest,[x,z,w,d,h]) => Math.min(nearest,
+        rayBox(origin,direction,[x,0,z],[x+w,h,z+d],nearest)),limit);
+    }
+
+    function firePlayer() {
+      if (active !== 'world' || status !== 'playing' || world.cooldown > 0) return;
+      world.cooldown = .28;
+      world.muzzle = .09;
+      const pitch = Math.cos(world.pitch);
+      const origin = [world.x,eyeHeight,world.z];
+      const direction = [Math.sin(world.yaw)*pitch,-Math.sin(world.pitch),-Math.cos(world.yaw)*pitch];
+      let nearest = nearestCover(origin,direction,32);
+      let target;
+      for (const enemy of world.enemies) {
+        if (!enemy.hp) continue;
+        const {x,z} = enemy;
+        const distance = rayBox(origin,direction,[x-.33,0,z-.33],[x+.33,1.74,z+.33],nearest);
+        if (distance >= nearest) continue;
+        target = enemy;
+        nearest = distance;
+      }
+      if (!target) return;
+      target.hp--;
+      target.hitFlash = .15;
+      world.hitMarker = .17;
+      if (target.hp === 0) world.remaining--;
+      updateScore();
+      if (world.remaining === 0) endGame('过关！已击败全部敌人');
+    }
+
+    function launchEnemyShot(enemy, dx, dz, distance) {
+      world.shots.push({x:enemy.x,z:enemy.z,dx:dx/distance,dz:dz/distance,life:2.4});
+    }
+
+    function stepCombat(dt) {
+      for (const enemy of world.enemies) {
+        if (!enemy.hp) continue;
+        enemy.hitFlash = Math.max(0,enemy.hitFlash-dt);
+        enemy.cooldown = Math.max(0,enemy.cooldown-dt);
+        if (enemy.windup === 0) patrol(enemy,dt);
+        const dx = world.x-enemy.x, dz = world.z-enemy.z;
+        const distance = Math.hypot(dx,dz);
+        const canSee = distance > .001 && distance <= 9 &&
+          nearestCover([enemy.x,.99,enemy.z],[dx,0,dz],1) === 1;
+        if (!canSee) {
+          enemy.windup = 0;
+          continue;
+        }
+        if (enemy.windup > 0) {
+          enemy.windup -= dt;
+          if (enemy.windup > 0) continue;
+          enemy.windup = 0;
+          enemy.cooldown = 1.8;
+          launchEnemyShot(enemy,dx,dz,distance);
+        } else if (enemy.cooldown === 0) enemy.windup = .65;
+      }
+
+      world.shots = world.shots.filter(shot => {
+        const travel = 7.5*dt;
+        const origin = [shot.x,.99,shot.z];
+        const direction = [shot.dx,0,shot.dz];
+        const cover = nearestCover(origin,direction,travel);
+        const player = rayBox(origin,direction,[world.x-.33,0,world.z-.33],[world.x+.33,1.74,world.z+.33],travel);
+        if (status === 'playing' && player <= travel && (cover === travel || player < cover)) {
+          world.hp--;
+          world.damageFlash = .25;
+          updateScore();
+          if (world.hp === 0) endGame('挑战失败 · 生命耗尽');
+          return false;
+        }
+        if (cover < travel) return false;
+        shot.x += shot.dx*travel;
+        shot.z += shot.dz*travel;
+        shot.life -= dt;
+        return shot.life > 0 && shot.x > 0 && shot.x < arenaSize && shot.z > 0 && shot.z < arenaSize;
+      });
     }
 
     function stepWorld(dt) {
       let dx = joystick.x, dz = joystick.z;
       const held = new Set([...keys].map(k => controls[k]));
-      if (held.has('left')) dx--;
-      if (held.has('right')) dx++;
+      if (keys.has('KeyA')) dx--;
+      if (keys.has('KeyD')) dx++;
       if (held.has('up')) dz--;
       if (held.has('down')) dz++;
-      const length = Math.max(1, Math.hypot(dx,dz));
-      const x = world.x+dx/length*dt*5.5;
-      const z = world.z+dz/length*dt*5.5;
+      if (keys.has('ArrowLeft')) world.yaw -= dt*2;
+      if (keys.has('ArrowRight')) world.yaw += dt*2;
+      const speed = dt*5.5/Math.max(1,Math.hypot(dx,dz));
+      const sin = Math.sin(world.yaw), cos = Math.cos(world.yaw);
+      const x = world.x+(dx*cos-dz*sin)*speed;
+      const z = world.z+(dx*sin+dz*cos)*speed;
       if (canMove(x,world.z)) world.x = x;
       if (canMove(world.x,z)) world.z = z;
-      if (dx || dz) world.angle = Math.atan2(dx,dz);
-      for (const gem of world.gems) {
-        if (gem.collected || Math.hypot(gem.x-world.x,gem.z-world.z) > .72) continue;
-        gem.collected = true;
-        world.count++;
-        updateScore();
-      }
-      if (world.count === world.gems.length) endGame('水晶全部集齐！');
+      world.cooldown = Math.max(0,world.cooldown-dt);
+      world.muzzle = Math.max(0,world.muzzle-dt);
+      world.hitMarker = Math.max(0,world.hitMarker-dt);
+      world.damageFlash = Math.max(0,world.damageFlash-dt);
+      if (keys.has('Space')) firePlayer();
+      if (status === 'playing') stepCombat(dt);
     }
 
-    // Perspective projection. The camera stays behind and above the player.
     function drawWorld(ctx,w,h,scene,time,cover = false) {
-      ctx.fillStyle = cover ? '#6b58d6' : '#342d74';
+      ctx.fillStyle = '#6455ad';
       ctx.fillRect(0,0,w,h);
-      const focal = Math.min(w*.88,h*(cover ? 1.23 : 1.04));
-      const cameraX = scene.x;
-      const cameraZ = scene.z+(cover ? 12.5 : 9.8);
-      const cameraY = cover ? 10.3 : 8.7;
-      const angle = .64;
-      const sin = Math.sin(angle), cos = Math.cos(angle);
-      function project([x,y,z]) {
-        const yy = y-cameraY, forward = cameraZ-z;
-        const depth = forward*cos-yy*sin;
-        return [w*.5+(x-cameraX)*focal/depth,h*.53-(yy*cos+forward*sin)*focal/depth,depth];
+      const focal = Math.min(w*.8,h*.97);
+      const cameraX = scene.x, cameraY = eyeHeight, cameraZ = scene.z;
+      const yawSin = Math.sin(scene.yaw), yawCos = Math.cos(scene.yaw);
+      const pitchSin = Math.sin(scene.pitch), pitchCos = Math.cos(scene.pitch);
+      const near = .12;
+      function cameraSpace([x,y,z]) {
+        const offsetX = x-cameraX, offsetY = y-cameraY, offsetZ = z-cameraZ;
+        const forward = offsetX*yawSin-offsetZ*yawCos;
+        return [offsetX*yawCos+offsetZ*yawSin,offsetY*pitchCos+forward*pitchSin,forward*pitchCos-offsetY*pitchSin];
+      }
+      function projectPolygon(vertices) {
+        const transformed = vertices.map(cameraSpace);
+        const clipped = [];
+        // Preserve the visible portion of surfaces that pass through the near plane.
+        let previous = transformed.at(-1);
+        for (const point of transformed) {
+          const visible = point[2] >= near;
+          if (visible !== (previous[2] >= near)) {
+            const t = (near-previous[2])/(point[2]-previous[2]);
+            clipped.push([previous[0]+(point[0]-previous[0])*t,previous[1]+(point[1]-previous[1])*t,near]);
+          }
+          if (visible) clipped.push(point);
+          previous = point;
+        }
+        if (clipped.length < 3) return null;
+        const points = clipped.map(([x,y,depth]) => [w*.5+x*focal/depth,h*.5-y*focal/depth]);
+        if (points.every(([x]) => x < 0) || points.every(([x]) => x > w) ||
+            points.every(([,y]) => y < 0) || points.every(([,y]) => y > h)) return null;
+        return {points,depth:clipped.reduce((sum,p) => sum+p[2],0)/clipped.length};
       }
       function polygon(points,color) {
         ctx.beginPath();
@@ -315,24 +477,28 @@
         ctx.fillStyle = color;
         ctx.fill();
       }
-      // Trim floor tiles at the near edge, below the visible part of the stage.
-      const farEdge = Math.min(arenaSize, cameraZ+1);
-      const tile = 1.375;
-      for (let z=0; z<farEdge; z+=tile) for (let x=0; x<arenaSize; x+=tile) {
-        const z2 = Math.min(z+tile,farEdge);
-        const points = [[x,0,z],[x+tile,0,z],[x+tile,0,z2],[x,0,z2]].map(project);
-        const light = (Math.round(x/tile)+Math.round(z/tile))%2;
-        polygon(points,light ? '#8a79ea' : '#9686f0');
-        ctx.strokeStyle = light ? '#8a79ea' : '#9686f0';
+      const tile = 2;
+      for (let z=0; z<arenaSize; z+=tile) for (let x=0; x<arenaSize; x+=tile) {
+        const surface = projectPolygon([[x,0,z],[x+tile,0,z],[x+tile,0,z+tile],[x,0,z+tile]]);
+        if (!surface) continue;
+        const color = (x/tile+z/tile)%2 ? '#8a79ea' : '#a294f5';
+        polygon(surface.points,color);
+        ctx.strokeStyle = color;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
       const faces = [];
       function face(vertices,color) {
-        const points = vertices.map(project);
-        if (points.some(p => p[2] <= .7)) return;
-        const depth = points.reduce((sum,p) => sum+p[2],0)/points.length;
-        faces.push({points,color,depth});
+        const surface = projectPolygon(vertices);
+        if (surface) faces.push({...surface,color});
+      }
+      // Split the boundary into short sections for depth sorting with the obstacles.
+      for (let n=0; n<arenaSize; n+=tile) {
+        const end = n+tile;
+        face([[n,0,0],[end,0,0],[end,.85,0],[n,.85,0]],'#52478e');
+        face([[n,0,arenaSize],[end,0,arenaSize],[end,.85,arenaSize],[n,.85,arenaSize]],'#52478e');
+        face([[0,0,n],[0,0,end],[0,.85,end],[0,.85,n]],'#594d9b');
+        face([[arenaSize,0,n],[arenaSize,0,end],[arenaSize,.85,end],[arenaSize,.85,n]],'#594d9b');
       }
       function box(x,y,z,bw,bh,bd,palette,rotation = 0) {
         const cos = Math.cos(rotation), sin = Math.sin(rotation);
@@ -351,35 +517,76 @@
         }
       }
       for (const [x,z,bw,bd,bh] of obstacles) {
-        if (z > cameraZ) continue;
         box(x+bw/2,0,z+bd/2,bw,bh,bd,['#bdf9ff','#36b9dc','#6479de']);
       }
-      for (const gem of scene.gems) {
-        if (gem.collected || gem.z > cameraZ) continue;
-        const y = .79+Math.sin(time*3+gem.x)*.14;
-        const mid = Array.from({length:4}, (_,i) => {
-          const a = time*1.45+i*Math.PI/2;
-          return [gem.x+Math.cos(a)*.39,y,gem.z+Math.sin(a)*.39];
-        });
-        for (let i=0;i<4;i++) {
-          const edge = [mid[i],mid[(i+1)%4]];
-          face([[gem.x,y+.53,gem.z],...edge],i%2 ? '#fffab1' : '#ffc94a');
-          face([[gem.x,y-.43,gem.z],...edge],i%2 ? '#f58c53' : '#ffb449');
+      for (const enemy of scene.enemies) {
+        if (!enemy.hp) continue;
+        const {x,z} = enemy;
+        const facing = Math.atan2(cameraX-x,cameraZ-z);
+        const fx = Math.sin(facing), fz = Math.cos(facing);
+        const rx = fz, rz = -fx;
+        const body = enemy.hitFlash > 0 ? ['#fff5cf','#ffdd9b','#f79780'] :
+          enemy.windup > 0 ? ['#ffe395','#f48e45','#b94660'] : ['#ffb0bc','#e55078','#9d345f'];
+        box(x,.35,z,.66,.81,.62,body,facing);
+        box(x,1.16,z,.63,.58,.61,body,facing);
+        for (const side of [-1,1]) {
+          box(x+side*rx*.16,0,z+side*rz*.16,.24,.35,.5,body,facing);
+          box(x+side*rx*.13+fx*.31,1.44,z+side*rz*.13+fz*.31,.1,.11,.045,['#fff','#fff','#ffcad8'],facing);
+        }
+        const gun = ['#7b86b5','#252e55','#38456d'];
+        box(x+rx*.26+fx*.43,.91,z+rz*.26+fz*.43,.17,.18,.49,gun,facing);
+        box(x+rx*.26+fx*.28,.77,z+rz*.26+fz*.28,.15,.19,.15,gun,facing);
+        const barX = x+fx*.33, barZ = z+fz*.33;
+        const bar = (left,right,bottom,top,color) => {
+          const surface = projectPolygon([
+            [barX+left*rx,bottom,barZ+left*rz],[barX+right*rx,bottom,barZ+right*rz],
+            [barX+right*rx,top,barZ+right*rz],[barX+left*rx,top,barZ+left*rz]
+          ]);
+          if (surface) faces.push({points:surface.points,color,depth:cameraSpace([barX,2,barZ])[2]});
+        };
+        bar(-.43,.43,1.94,2.09,'#252044');
+        for (let i=0; i<enemy.hp; i++) {
+          const left = -.39+i*.4;
+          bar(left,left+.36,1.975,2.055,enemy.windup > 0 ? '#ffd45f' : '#ff758e');
         }
       }
-      const playerSize = cover ? 1.7 : .88;
-      const shadow = Array.from({length:20},(_,i) => {
-        const a = i*Math.PI/10;
-        return project([scene.x+.65*Math.cos(a)*playerSize,.01,scene.z+.65*Math.sin(a)*playerSize]);
-      });
-      polygon(shadow,'#503eaa88');
-      box(scene.x,0,scene.z,playerSize,playerSize,playerSize,['#a4ffbf','#28cf90','#16a581'],scene.angle);
+      for (const shot of scene.shots) {
+        box(shot.x,.94,shot.z,.105,.1,.36,['#fff8b2','#ffc857','#fb7d40'],Math.atan2(shot.dx,shot.dz));
+      }
       faces.sort((a,b) => b.depth-a.depth);
       faces.forEach(({points,color}) => polygon(points,color));
+      if (!cover) {
+        const size = Math.min(w*.24,h*.18,102);
+        const gunX = w*.57, gunY = h-size*.86+(scene.muzzle > 0 ? size*.08 : 0);
+        const gunPoint = ([x,y]) => [gunX+x*size,gunY+y*size];
+        polygon([[.23,.42],[.6,.32],[1.13,1],[.65,1.2],[.28,.88]].map(gunPoint),'#273253');
+        polygon([[0,.23],[.22,0],[.47,0],[.85,.38],[.57,.63],[.25,.48]].map(gunPoint),'#7888ba');
+        polygon([[0,.23],[.25,.48],[.57,.63],[.57,.46],[.25,.29]].map(gunPoint),'#414e79');
+        polygon([[.22,0],[.47,0],[.48,.19],[.23,.21]].map(gunPoint),'#252e51');
+        if (scene.muzzle > 0) {
+          polygon([[.31,.09],[.06,-.09],[.25,-.12],[.22,-.34],[.38,-.18],[.58,-.27],[.49,-.06],[.61,.01]].map(gunPoint),'#ffdf76');
+        }
+        if (scene.damageFlash > 0) {
+          ctx.strokeStyle = '#ff607daa';
+          ctx.lineWidth = 9;
+          ctx.strokeRect(3,3,w-6,h-6);
+        }
+        const color = scene.hitMarker > 0 ? '#ffdf76' : '#fff';
+        rounded(ctx,w/2-7,h/2-1,14,2,1,color);
+        rounded(ctx,w/2-1,h/2-7,2,14,1,color);
+      }
     }
 
     function updateScore() {
-      ui.score.textContent = active === 'snake' ? `得分 ${snake.points}　最高分 ${best}` : `水晶 ${world.count} / ${world.gems.length}`;
+      if (active === 'snake') {
+        ui.score.textContent = `得分 ${snake.points}　最高分 ${best}`;
+        return;
+      }
+      ui.score.textContent = `剩余敌人 ${world.remaining} / ${world.enemies.length}`;
+      ui.healthValue.textContent = `${world.hp} / ${maxHealth}`;
+      ui.healthMeter.style.setProperty('--health',`${world.hp/maxHealth*100}%`);
+      ui.healthMeter.classList.toggle('low',world.hp <= 2);
+      ui.healthMeter.setAttribute('aria-valuenow',world.hp);
     }
 
     function showVeil(message,label) {
@@ -411,7 +618,13 @@
           status = 'ready';
           showVeil('吃苹果，别撞到墙或自己','开始游戏');
         }
-      } else newWorld();
+      } else {
+        newWorld();
+        if (!play) {
+          status = 'ready';
+          showVeil('击败 8 个方块敌人','开始对战');
+        }
+      }
       updateScore();
     }
 
@@ -429,9 +642,11 @@
       ui.stage.classList.toggle('snake',isSnake);
       ui.pad.hidden = !isSnake;
       ui.joy.hidden = isSnake;
+      ui.fire.hidden = isSnake;
+      ui.combatHud.hidden = isSnake;
       ui.gameTitle.textContent = isSnake ? '贪吃蛇' : '3D 方块试炼';
       ui.instructions.textContent = isSnake ? '电脑用方向键或 WASD，手机在棋盘滑动或点方向按钮。' :
-        '电脑用 WASD 或方向键，手机拖动左下角摇杆。集齐 8 颗水晶过关。';
+        '电脑用 WASD 移动，按住鼠标左键拖动转视角，单击或按空格开火。手机用左侧摇杆移动，滑动画面调整视角，点右侧按钮开火。';
       resetGame();
       window.scrollTo(0,0);
       ui.gameTitle.focus({preventScroll:true});
@@ -522,24 +737,45 @@
     }
 
     ui.gameCanvas.addEventListener('pointerdown',event => {
-      if (active !== 'snake' || status !== 'playing' || event.button !== 0 || swipe) return;
-      swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
+      if (!active || status !== 'playing' || event.button !== 0 || swipe) return;
+      swipe = {id:event.pointerId,x:event.clientX,y:event.clientY,drag:0};
       ui.gameCanvas.setPointerCapture(event.pointerId);
     });
     ui.gameCanvas.addEventListener('pointermove',event => {
       if (!swipe || swipe.id !== event.pointerId) return;
       const x = event.clientX-swipe.x, y = event.clientY-swipe.y;
-      if (Math.max(Math.abs(x),Math.abs(y)) < 18) return;
-      turn(Math.abs(x)>Math.abs(y) ? (x>0 ? 'right' : 'left') : (y>0 ? 'down' : 'up'));
+      if (active === 'world') {
+        swipe.drag += Math.hypot(x,y);
+        world.yaw += x*.008;
+        world.pitch = clamp(world.pitch+y*.008,-.72,.9);
+      } else {
+        if (Math.max(Math.abs(x),Math.abs(y)) < 18) return;
+        turn(Math.abs(x)>Math.abs(y) ? (x>0 ? 'right' : 'left') : (y>0 ? 'down' : 'up'));
+      }
       swipe.x = event.clientX;
       swipe.y = event.clientY;
+    });
+    ui.gameCanvas.addEventListener('pointerup',event => {
+      if (active === 'world' && swipe?.id === event.pointerId && event.pointerType === 'mouse' && swipe.drag < 5 &&
+          Math.hypot(event.clientX-swipe.x,event.clientY-swipe.y) < 5) firePlayer();
     });
     for (const type of ['pointerup','pointercancel','lostpointercapture']) {
       ui.gameCanvas.addEventListener(type,event => { if (swipe?.id === event.pointerId) swipe = null; });
     }
 
+    ui.fire.addEventListener('click',() => {
+      firePlayer();
+      ui.gameTitle.focus({preventScroll:true});
+    });
     window.addEventListener('keydown',event => {
-      if (!active || !controls[event.code] || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (!active || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.code === 'Space' && active === 'world' && status === 'playing' && !document.activeElement?.closest('button')) {
+        event.preventDefault();
+        keys.add('Space');
+        if (!event.repeat) firePlayer();
+        return;
+      }
+      if (!controls[event.code]) return;
       event.preventDefault();
       if (active === 'snake') {
         if (!event.repeat) turn(controls[event.code]);
@@ -552,9 +788,12 @@
     tiles.forEach(tile => tile.addEventListener('click',() => { location.hash = tile.dataset.game; }));
     window.addEventListener('hashchange',syncPage);
     ['brand','homeButton','back'].forEach(id => byId(id).addEventListener('click',goHome));
-    byId('restart').addEventListener('click',() => resetGame(true));
+    byId('restart').addEventListener('click',() => {
+      resetGame(true);
+      ui.gameTitle.focus({preventScroll:true});
+    });
     ui.action.addEventListener('click',() => {
-      if (status === 'ready') startSnake();
+      if (active === 'snake' && status === 'ready') startSnake();
       else {
         resetGame(true);
         ui.gameTitle.focus({preventScroll:true});
@@ -574,7 +813,7 @@
     snakeCover();
     const cover = byId('worldCover');
     drawWorld(cover.getContext('2d'),cover.width,cover.height,{
-      x:10.5,z:9.6,angle:.3,gems:gemSpots.map(([x,z]) => ({x,z,collected:false}))
+      x:10.5,z:7.65,yaw:0,pitch:.09,enemies:makeEnemies(),shots:[]
     },1.8,true);
     syncPage();
     requestAnimationFrame(frame);
