@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cbf4ff">
+  <title>泡泡街机 | 在线小游戏</title>
+  <style>
+    :root { color-scheme:light; font-family:Nunito, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color:#142346; background:#cbf4ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 65% 0%,#effdff,transparent 60%), #cbf4ff; }
+    button { font:inherit; cursor:pointer; }
+    button:focus-visible { outline:3px solid #1b46b7; outline-offset:5px; }
+    [hidden] { display:none !important; }
+    .wrap { max-width:1120px; width:calc(100% - 48px); margin:auto; }
+    header { background:#f7feff; border-bottom:1px solid #bdeaf5; }
+    .top { height:76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { border:0; background:none; color:inherit; display:flex; align-items:center; gap:10px; padding:0; text-align:left; font-size:22px; font-weight:950; }
+    .brand small { display:block; font-size:10px; letter-spacing:.18em; color:#53688d; }
+    .logo { position:relative; width:43px; height:36px; border-radius:13px; transform:rotate(-9deg); background:#3659f5; box-shadow:0 4px 0 #233cba; }
+    .logo::before { content:'+'; position:absolute; color:white; font:bold 24px/1 system-ui; left:7px; top:5px; }
+    .logo::after { content:''; position:absolute; width:5px; height:5px; border-radius:50%; background:#b7fcff; top:11px; right:9px; box-shadow:3px 7px #fff; }
+    .pill { border:0; border-radius:999px; padding:9px 16px; color:#263da9; background:#e6edff; font-weight:850; }
+    main { padding-top:36px; padding-bottom:46px; }
+    .hero { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:225px; border:1px solid #afe8f8; border-radius:30px; background:linear-gradient(110deg,#d3faff,#a3e9ff); padding:30px clamp(22px,5vw,62px); }
+    .hero::before { content:''; position:absolute; z-index:-1; inset:0; background:radial-gradient(#43bde24a 1.5px,transparent 1.5px) 0 0/19px 19px; mask-image:linear-gradient(90deg,transparent 32%,#000); }
+    .hero h1 { margin:0; font-size:clamp(36px,7vw,76px); line-height:1.1; font-weight:1000; letter-spacing:-.065em; }
+    .hero p { margin:14px 0 0; font-size:clamp(14px,2vw,18px); font-weight:700; color:#35527a; }
+    .hero-art { position:absolute; z-index:-1; right:9%; top:48%; width:190px; height:126px; transform:translateY(-50%) rotate(-13deg); border-radius:45px 45px 36px 36px; background:#6277ff; border:7px solid #859aff; box-shadow:0 12px 0 #3c54dc, 0 26px 0 #56b7e051; }
+    .hero-art::before { content:'+'; position:absolute; left:22px; top:9px; font:bold 78px/1 system-ui; color:#edf5ff; text-shadow:0 5px #3e57dd; }
+    .hero-art::after { content:''; position:absolute; right:25px; top:25px; width:19px; height:19px; border-radius:50%; background:#ffdd64; box-shadow:16px 24px #ff9aac, 0 4px #484cbd, 16px 28px #484cbd; }
+    .shelf { margin-top:32px; }
+    .shelf h2 { font-size:27px; margin:0 0 15px; font-weight:950; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .tile { display:block; width:100%; padding:0; text-align:left; overflow:hidden; border:0; border-radius:23px; background:white; color:inherit; box-shadow:0 6px 0 #a2deee; transition:transform .18s, box-shadow .18s; }
+    @media (hover:hover) { .tile:hover { transform:translateY(-5px); box-shadow:0 11px 0 #a2deee; } }
+    .cover { position:relative; display:block; overflow:hidden; }
+    .cover canvas { display:block; width:100%; height:auto; aspect-ratio:2; }
+    .tile-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:15px 18px; }
+    .tile-footer strong { display:block; font-size:clamp(17px,2.8vw,24px); line-height:1.2; }
+    .tile-footer small { display:block; margin-top:5px; color:#526884; font-size:13px; font-weight:700; }
+    .play { display:grid; flex:none; place-items:center; width:40px; height:40px; border-radius:50%; background:#3959f2; color:white; font-size:15px; }
+    footer { padding:17px 0 25px; border-top:1px solid #aee1ef; color:#405a77; font-size:13px; }
+    .player { background:#fff; border-radius:24px; padding:clamp(12px,3vw,25px); box-shadow:0 6px 0 #a2deee; }
+    .player-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .player-head h1 { margin:0 auto 0 0; font-size:clamp(20px,4vw,29px); }
+    .primary,.secondary { border:0; border-radius:11px; padding:8px 12px; font-weight:850; color:#233aab; background:#e8edff; }
+    .primary { color:white; background:#3959f2; }
+    .stage { width:min(100%,820px); margin:auto; position:relative; height:clamp(300px,62svh,560px); overflow:hidden; border-radius:15px; background:#183851; }
+    .stage canvas { display:block; width:100%; height:100%; touch-action:none; }
+    .stage.snake { width:min(100%,500px); height:auto; aspect-ratio:1; }
+    .veil { position:absolute; inset:0; display:grid; place-items:center; background:#121f4e88; text-align:center; padding:14px; }
+    .veil-body { border-radius:17px; background:#fff; padding:18px 24px; }
+    .veil-body p { margin:0 0 10px; font-weight:900; }
+    .score { width:min(100%,820px); margin:0 auto 10px; display:flex; flex-wrap:wrap; gap:8px 20px; font-weight:850; color:#354973; }
+    .instructions { margin:13px 0 0; text-align:center; color:#405a77; font-size:14px; font-weight:650; }
+    .joy { position:absolute; bottom:14px; left:14px; width:102px; height:102px; border:2px solid #fff; border-radius:50%; background:#223d7688; touch-action:none; user-select:none; }
+    .stick { pointer-events:none; position:absolute; top:50%; left:50%; margin:-20px; width:40px; height:40px; border:2px solid white; border-radius:50%; background:#7a95ff; box-shadow:0 4px 10px #15264e77; }
+    .pad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,38px); justify-content:center; gap:4px; margin-top:11px; }
+    .pad button { border:0; border-radius:8px; color:#263da9; background:#e6edff; font-weight:950; touch-action:manipulation; }
+    .pad button:first-child { grid-column:2; }
+    .pad button:nth-child(2) { grid-column:1; }
+    .player:fullscreen { overflow:auto; border-radius:0; background:#f7fdff; }
+    @media (min-width:701px) and (hover:hover) and (pointer:fine) { .pad { display:none; } }
+    @media (max-width:600px) { .wrap { width:calc(100% - 28px); } .top { height:62px; } main { padding-top:20px; } .hero { min-height:155px; border-radius:21px; } .hero-art { right:-26px; opacity:.34; transform:translateY(-50%) rotate(-13deg) scale(.7); } .grid { gap:11px; } .tile { border-radius:15px; } .tile-footer { padding:12px 9px; } .tile-footer small { font-size:11px; } .play { width:24px; height:24px; font-size:10px; } }
+    @media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <button class="brand" id="brand" type="button"><span class="logo" aria-hidden="true"></span><span>泡泡街机<small>BUBBLE ARCADE</small></span></button>
+      <button class="pill" id="homeButton" type="button">游戏大厅</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="lobby">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div><h1 id="heroTitle">游戏大厅</h1><p>选一款小游戏，点开就玩。</p></div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </section>
+      <section class="shelf" aria-labelledby="shelfTitle">
+        <h2 id="shelfTitle">全部游戏</h2>
+        <div class="grid">
+          <button class="tile" type="button" data-game="snake">
+            <span class="cover"><canvas id="snakeCover" width="800" height="400" aria-hidden="true"></canvas></span>
+            <span class="tile-footer"><span><strong>贪吃蛇</strong><small>经典 · 刷新最高分</small></span><span class="play" aria-hidden="true">▶</span></span>
+          </button>
+          <button class="tile" type="button" data-game="world">
+            <span class="cover"><canvas id="worldCover" width="800" height="400" aria-hidden="true"></canvas></span>
+            <span class="tile-footer"><span><strong>3D 方块试炼</strong><small>探索 · 收集水晶</small></span><span class="play" aria-hidden="true">▶</span></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <section class="player" id="player" hidden>
+      <div class="player-head">
+        <button class="secondary" id="back" type="button">‹ 大厅</button>
+        <h1 id="gameTitle" tabindex="-1"></h1>
+        <button class="secondary" id="restart" type="button">重开</button>
+        <button class="secondary" id="fullscreen" type="button">全屏</button>
+      </div>
+      <div class="score" id="score" aria-live="polite"></div>
+      <div class="stage" id="stage">
+        <canvas id="gameCanvas" aria-label="游戏画面"></canvas>
+        <div class="joy" id="joy" role="group" aria-label="移动摇杆" hidden><span class="stick" id="stick"></span></div>
+        <div class="veil" id="veil" hidden><div class="veil-body"><p id="message"></p><button class="primary" id="action" type="button">开始游戏</button></div></div>
+      </div>
+      <div class="pad" id="pad" role="group" aria-label="方向控制" hidden>
+        <button type="button" aria-label="上" data-dir="up">▲</button>
+        <button type="button" aria-label="左" data-dir="left">◀</button>
+        <button type="button" aria-label="下" data-dir="down">▼</button>
+        <button type="button" aria-label="右" data-dir="right">▶</button>
+      </div>
+      <p class="instructions" id="instructions"></p>
+    </section>
+  </main>
+  <footer class="wrap">泡泡街机</footer>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const ui = Object.fromEntries([
+      'lobby','player','stage','gameTitle','score','veil','message','action',
+      'gameCanvas','pad','joy','stick','instructions','fullscreen'
+    ].map(id => [id, byId(id)]));
+    const context = ui.gameCanvas.getContext('2d');
+    const tiles = [...document.querySelectorAll('[data-game]')];
+    const keys = new Set();
+    const controls = {
+      ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right',
+      ArrowUp:'up', KeyW:'up', ArrowDown:'down', KeyS:'down'
+    };
+    const directions = {left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+    const gridSize = 19;
+    const arenaSize = 22;
+    const obstacles = [[4,5,3,3,1.6],[12,4,4,2,1.5],[17,8,2,4,2],[7,12,4,2,1.2],[3,17,2,2,1.8],[13,16,4,3,2]];
+    const gemSpots = [[4,3],[10,5],[18,4],[15,9],[4,13],[19,16],[9,19],[16,20]];
+    const joystick = {id:null,x:0,z:0};
+    let active = '', status = 'ready', snake, world, lastTime = 0, snakeTime = 0, swipe;
+    let best = 0;
+    try { best = Math.max(0, Number(localStorage.getItem('bubble-arcade-snake-best')) || 0); } catch {}
+
+    function rounded(ctx, x, y, w, h, r, color) {
+      ctx.beginPath();
+      ctx.roundRect(x,y,w,h,r);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function apple(ctx, x, y, size) {
+      ctx.fillStyle = '#a93863';
+      ctx.beginPath();
+      ctx.ellipse(x,y+size*.24,size*.53,size*.38,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = '#ff5d79';
+      ctx.beginPath();
+      ctx.ellipse(x,y,size*.53,size*.48,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd2da';
+      ctx.beginPath();
+      ctx.ellipse(x-size*.19,y-size*.15,size*.10,size*.15,.5,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = '#1b9759';
+      ctx.beginPath();
+      ctx.ellipse(x+size*.16,y-size*.51,size*.23,size*.12,-.55,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    function snakeCover() {
+      const ctx = byId('snakeCover').getContext('2d');
+      ctx.fillStyle = '#ffd253';
+      ctx.fillRect(0,0,800,400);
+      for (let x = 0; x < 800; x += 40) for (let y = 0; y < 400; y += 40) {
+        if ((x/40+y/40)%2 === 0) {
+          ctx.fillStyle = '#f9bd43';
+          ctx.fillRect(x,y,40,40);
+        }
+      }
+      const path = [[137,285],[280,285],[280,120],[486,120],[486,230],[549,230]];
+      function stroke(offset, width, color) {
+        ctx.beginPath();
+        path.forEach(([x,y],i) => i ? ctx.lineTo(x,y+offset) : ctx.moveTo(x,y+offset));
+        ctx.lineCap = ctx.lineJoin = 'round';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+      stroke(12,83,'#198450');
+      stroke(0,82,'#31bb68');
+      stroke(-7,63,'#57dc74');
+      rounded(ctx,514,174,103,100,32,'#77ed75');
+      for (const y of [198,233]) {
+        rounded(ctx,565,y,27,24,10,'#fff');
+        rounded(ctx,579,y+4,10,15,5,'#133754');
+      }
+      apple(ctx,702,221,72);
+    }
+
+    function emptyCell() {
+      const used = new Set(snake.parts.map(([x,y]) => y*gridSize+x));
+      const available = [];
+      for (let i = 0; i < gridSize*gridSize; i++) if (!used.has(i)) available.push(i);
+      if (!available.length) return null;
+      const cell = available[Math.floor(Math.random()*available.length)];
+      return [cell%gridSize, Math.floor(cell/gridSize)];
+    }
+
+    function newSnake() {
+      snake = {parts:[[8,9],[7,9],[6,9]],dir:directions.right,turns:[],points:0,food:[13,9]};
+      snakeTime = 0;
+    }
+
+    function turn(name) {
+      if (active !== 'snake' || status === 'ended') return;
+      const next = directions[name];
+      const previous = snake.turns.at(-1) || snake.dir;
+      if (next[0]*previous[0]+next[1]*previous[1] === 0 && snake.turns.length < 2) snake.turns.push(next);
+      if (status === 'ready') startSnake();
+    }
+
+    function stepSnake() {
+      snake.dir = snake.turns.shift() || snake.dir;
+      const [x,y] = snake.parts[0];
+      const next = [x+snake.dir[0],y+snake.dir[1]];
+      const eats = snake.food && next[0] === snake.food[0] && next[1] === snake.food[1];
+      const body = eats ? snake.parts : snake.parts.slice(0,-1);
+      if (next.some(n => n < 0 || n >= gridSize) || body.some(([a,b]) => a === next[0] && b === next[1])) {
+        endGame(`游戏结束 · 得分 ${snake.points}`);
+        return;
+      }
+      snake.parts.unshift(next);
+      if (!eats) {
+        snake.parts.pop();
+        return;
+      }
+      snake.points++;
+      if (snake.points > best) {
+        best = snake.points;
+        try { localStorage.setItem('bubble-arcade-snake-best', String(best)); } catch {}
+      }
+      snake.food = emptyCell();
+      updateScore();
+      if (!snake.food) endGame('你填满了棋盘！');
+    }
+
+    function drawSnake(w,h) {
+      const size = w/gridSize;
+      for (let y = 0; y < gridSize; y++) for (let x = 0; x < gridSize; x++) {
+        context.fillStyle = (x+y)%2 ? '#184953' : '#1b5059';
+        context.fillRect(x*size,y*h/gridSize,Math.ceil(size),Math.ceil(h/gridSize));
+      }
+      if (snake.food) apple(context,(snake.food[0]+.5)*size,(snake.food[1]+.5)*size,size*.72);
+      snake.parts.forEach(([x,y],i) => rounded(context,x*size+1,y*size+1,size-2,size-2,size*.26,i ? '#45cc75' : '#a4f980'));
+      const [x,y] = snake.parts[0];
+      const [dx,dy] = snake.dir;
+      for (const side of [-1,1]) {
+        const ex = (x+.5+.22*dx-.19*dy*side)*size;
+        const ey = (y+.5+.22*dy+.19*dx*side)*size;
+        rounded(context,ex-size*.07,ey-size*.07,size*.14,size*.14,size*.05,'#133754');
+      }
+    }
+
+    function newWorld() {
+      world = {x:10.5,z:9.5,angle:0,gems:gemSpots.map(([x,z]) => ({x,z,collected:false})),count:0};
+    }
+
+    function canMove(x,z) {
+      const radius = .34;
+      return x >= radius && x <= arenaSize-radius && z >= radius && z <= arenaSize-radius &&
+        !obstacles.some(([a,b,w,d]) => x > a-radius && x < a+w+radius && z > b-radius && z < b+d+radius);
+    }
+
+    function stepWorld(dt) {
+      let dx = joystick.x, dz = joystick.z;
+      const held = new Set([...keys].map(k => controls[k]));
+      if (held.has('left')) dx--;
+      if (held.has('right')) dx++;
+      if (held.has('up')) dz--;
+      if (held.has('down')) dz++;
+      const length = Math.max(1, Math.hypot(dx,dz));
+      const x = world.x+dx/length*dt*5.5;
+      const z = world.z+dz/length*dt*5.5;
+      if (canMove(x,world.z)) world.x = x;
+      if (canMove(world.x,z)) world.z = z;
+      if (dx || dz) world.angle = Math.atan2(dx,dz);
+      for (const gem of world.gems) {
+        if (gem.collected || Math.hypot(gem.x-world.x,gem.z-world.z) > .72) continue;
+        gem.collected = true;
+        world.count++;
+        updateScore();
+      }
+      if (world.count === world.gems.length) endGame('水晶全部集齐！');
+    }
+
+    // Perspective projection. The camera stays behind and above the player.
+    function drawWorld(ctx,w,h,scene,time,cover = false) {
+      ctx.fillStyle = cover ? '#6b58d6' : '#342d74';
+      ctx.fillRect(0,0,w,h);
+      const focal = Math.min(w*.88,h*(cover ? 1.23 : 1.04));
+      const cameraX = scene.x;
+      const cameraZ = scene.z+(cover ? 12.5 : 9.8);
+      const cameraY = cover ? 10.3 : 8.7;
+      const angle = .64;
+      const sin = Math.sin(angle), cos = Math.cos(angle);
+      function project([x,y,z]) {
+        const yy = y-cameraY, forward = cameraZ-z;
+        const depth = forward*cos-yy*sin;
+        return [w*.5+(x-cameraX)*focal/depth,h*.53-(yy*cos+forward*sin)*focal/depth,depth];
+      }
+      function polygon(points,color) {
+        ctx.beginPath();
+        points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+      // Trim floor tiles at the near edge, below the visible part of the stage.
+      const farEdge = Math.min(arenaSize, cameraZ+1);
+      const tile = 1.375;
+      for (let z=0; z<farEdge; z+=tile) for (let x=0; x<arenaSize; x+=tile) {
+        const z2 = Math.min(z+tile,farEdge);
+        const points = [[x,0,z],[x+tile,0,z],[x+tile,0,z2],[x,0,z2]].map(project);
+        const light = (Math.round(x/tile)+Math.round(z/tile))%2;
+        polygon(points,light ? '#8a79ea' : '#9686f0');
+        ctx.strokeStyle = light ? '#8a79ea' : '#9686f0';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      const faces = [];
+      function face(vertices,color) {
+        const points = vertices.map(project);
+        if (points.some(p => p[2] <= .7)) return;
+        const depth = points.reduce((sum,p) => sum+p[2],0)/points.length;
+        faces.push({points,color,depth});
+      }
+      function box(x,y,z,bw,bh,bd,palette,rotation = 0) {
+        const cos = Math.cos(rotation), sin = Math.sin(rotation);
+        const p = (a,b,c) => [x+a*cos+c*sin,y+b,z+c*cos-a*sin];
+        const v = [p(-bw/2,0,-bd/2),p(bw/2,0,-bd/2),p(bw/2,0,bd/2),p(-bw/2,0,bd/2),
+          p(-bw/2,bh,-bd/2),p(bw/2,bh,-bd/2),p(bw/2,bh,bd/2),p(-bw/2,bh,bd/2)];
+        const planes = [
+          [[4,5,6,7],0,[0,1,0]],[[3,2,6,7],1,[sin,0,cos]],[[1,0,4,5],1,[-sin,0,-cos]],
+          [[0,3,7,4],2,[-cos,0,sin]],[[2,1,5,6],2,[cos,0,-sin]]
+        ];
+        for (const [indices, color, [nx,ny,nz]] of planes) {
+          const center = indices.map(i => v[i]).reduce(([a,b,c],[u,v,w]) => [a+u/4,b+v/4,c+w/4],[0,0,0]);
+          if ((cameraX-center[0])*nx+(cameraY-center[1])*ny+(cameraZ-center[2])*nz > 0) {
+            face(indices.map(i => v[i]),palette[color]);
+          }
+        }
+      }
+      for (const [x,z,bw,bd,bh] of obstacles) {
+        if (z > cameraZ) continue;
+        box(x+bw/2,0,z+bd/2,bw,bh,bd,['#bdf9ff','#36b9dc','#6479de']);
+      }
+      for (const gem of scene.gems) {
+        if (gem.collected || gem.z > cameraZ) continue;
+        const y = .79+Math.sin(time*3+gem.x)*.14;
+        const mid = Array.from({length:4}, (_,i) => {
+          const a = time*1.45+i*Math.PI/2;
+          return [gem.x+Math.cos(a)*.39,y,gem.z+Math.sin(a)*.39];
+        });
+        for (let i=0;i<4;i++) {
+          const edge = [mid[i],mid[(i+1)%4]];
+          face([[gem.x,y+.53,gem.z],...edge],i%2 ? '#fffab1' : '#ffc94a');
+          face([[gem.x,y-.43,gem.z],...edge],i%2 ? '#f58c53' : '#ffb449');
+        }
+      }
+      const playerSize = cover ? 1.7 : .88;
+      const shadow = Array.from({length:20},(_,i) => {
+        const a = i*Math.PI/10;
+        return project([scene.x+.65*Math.cos(a)*playerSize,.01,scene.z+.65*Math.sin(a)*playerSize]);
+      });
+      polygon(shadow,'#503eaa88');
+      box(scene.x,0,scene.z,playerSize,playerSize,playerSize,['#a4ffbf','#28cf90','#16a581'],scene.angle);
+      faces.sort((a,b) => b.depth-a.depth);
+      faces.forEach(({points,color}) => polygon(points,color));
+    }
+
+    function updateScore() {
+      ui.score.textContent = active === 'snake' ? `得分 ${snake.points}　最高分 ${best}` : `水晶 ${world.count} / ${world.gems.length}`;
+    }
+
+    function showVeil(message,label) {
+      ui.message.textContent = message;
+      ui.action.textContent = label;
+      ui.veil.hidden = false;
+    }
+
+    function endGame(message) {
+      status = 'ended';
+      resetControls();
+      showVeil(message,'再玩一次');
+    }
+
+    function startSnake() {
+      status = 'playing';
+      snakeTime = 0;
+      if (document.activeElement === ui.action) ui.gameTitle.focus({preventScroll:true});
+      ui.veil.hidden = true;
+    }
+
+    function resetGame(play = false) {
+      resetControls();
+      status = 'playing';
+      ui.veil.hidden = true;
+      if (active === 'snake') {
+        newSnake();
+        if (!play) {
+          status = 'ready';
+          showVeil('吃苹果，别撞到墙或自己','开始游戏');
+        }
+      } else newWorld();
+      updateScore();
+    }
+
+    function resetControls() {
+      keys.clear();
+      resetJoystick();
+      swipe = null;
+    }
+
+    function openGame(name) {
+      active = name;
+      const isSnake = name === 'snake';
+      ui.lobby.hidden = true;
+      ui.player.hidden = false;
+      ui.stage.classList.toggle('snake',isSnake);
+      ui.pad.hidden = !isSnake;
+      ui.joy.hidden = isSnake;
+      ui.gameTitle.textContent = isSnake ? '贪吃蛇' : '3D 方块试炼';
+      ui.instructions.textContent = isSnake ? '电脑用方向键或 WASD，手机在棋盘滑动或点方向按钮。' :
+        '电脑用 WASD 或方向键，手机拖动左下角摇杆。集齐 8 颗水晶过关。';
+      resetGame();
+      window.scrollTo(0,0);
+      ui.gameTitle.focus({preventScroll:true});
+    }
+
+    function syncPage() {
+      const name = location.hash.slice(1);
+      if (name === 'snake' || name === 'world') {
+        if (name !== active) openGame(name);
+        return;
+      }
+      const previous = active;
+      active = '';
+      resetControls();
+      if (document.fullscreenElement === ui.player) document.exitFullscreen().catch(() => {});
+      ui.player.hidden = true;
+      ui.lobby.hidden = false;
+      if (previous) tiles.find(tile => tile.dataset.game === previous)?.focus({preventScroll:true});
+    }
+
+    function goHome() {
+      if (location.hash) location.hash = '';
+    }
+
+    function frame(time) {
+      const dt = Math.min(.05,(time-lastTime)/1000);
+      lastTime = time;
+      if (active) {
+        const canvas = ui.gameCanvas;
+        const ratio = Math.min(window.devicePixelRatio || 1,2);
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (w && h) {
+          const width = Math.round(w*ratio), height = Math.round(h*ratio);
+          if (canvas.width !== width) canvas.width = width;
+          if (canvas.height !== height) canvas.height = height;
+          context.setTransform(width/w,0,0,height/h,0,0);
+          if (active === 'snake') {
+            if (status === 'playing') {
+              snakeTime += dt;
+              const interval = Math.max(.065,.145-snake.points*.003);
+              while (snakeTime >= interval && status === 'playing') {
+                snakeTime -= interval;
+                stepSnake();
+              }
+            }
+            drawSnake(w,h);
+          } else {
+            if (status === 'playing') stepWorld(dt);
+            drawWorld(context,w,h,world,time/1000);
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function resetJoystick() {
+      const id = joystick.id;
+      joystick.id = null;
+      joystick.x = joystick.z = 0;
+      ui.stick.style.transform = '';
+      if (id !== null && ui.joy.hasPointerCapture(id)) ui.joy.releasePointerCapture(id);
+    }
+
+    function moveJoystick(event) {
+      const rect = ui.joy.getBoundingClientRect();
+      const limit = rect.width*.31;
+      const x = (event.clientX-rect.left-rect.width/2)/limit;
+      const z = (event.clientY-rect.top-rect.height/2)/limit;
+      const length = Math.max(1,Math.hypot(x,z));
+      joystick.x = x/length;
+      joystick.z = z/length;
+      ui.stick.style.transform = `translate(${joystick.x*limit}px,${joystick.z*limit}px)`;
+    }
+
+    ui.joy.addEventListener('pointerdown',event => {
+      if (joystick.id !== null || status !== 'playing' || event.button !== 0) return;
+      joystick.id = event.pointerId;
+      ui.joy.setPointerCapture(event.pointerId);
+      moveJoystick(event);
+    });
+    ui.joy.addEventListener('pointermove',event => {
+      if (joystick.id === event.pointerId) moveJoystick(event);
+    });
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+      ui.joy.addEventListener(type,event => {
+        if (joystick.id === event.pointerId) resetJoystick();
+      });
+    }
+
+    ui.gameCanvas.addEventListener('pointerdown',event => {
+      if (active !== 'snake' || status !== 'playing' || event.button !== 0 || swipe) return;
+      swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
+      ui.gameCanvas.setPointerCapture(event.pointerId);
+    });
+    ui.gameCanvas.addEventListener('pointermove',event => {
+      if (!swipe || swipe.id !== event.pointerId) return;
+      const x = event.clientX-swipe.x, y = event.clientY-swipe.y;
+      if (Math.max(Math.abs(x),Math.abs(y)) < 18) return;
+      turn(Math.abs(x)>Math.abs(y) ? (x>0 ? 'right' : 'left') : (y>0 ? 'down' : 'up'));
+      swipe.x = event.clientX;
+      swipe.y = event.clientY;
+    });
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+      ui.gameCanvas.addEventListener(type,event => { if (swipe?.id === event.pointerId) swipe = null; });
+    }
+
+    window.addEventListener('keydown',event => {
+      if (!active || !controls[event.code] || event.ctrlKey || event.altKey || event.metaKey) return;
+      event.preventDefault();
+      if (active === 'snake') {
+        if (!event.repeat) turn(controls[event.code]);
+      } else if (status === 'playing') keys.add(event.code);
+    });
+    window.addEventListener('keyup',event => keys.delete(event.code));
+    window.addEventListener('blur',resetControls);
+    document.addEventListener('visibilitychange',() => { if (document.hidden) resetControls(); });
+    document.querySelectorAll('[data-dir]').forEach(button => button.addEventListener('click',() => turn(button.dataset.dir)));
+    tiles.forEach(tile => tile.addEventListener('click',() => { location.hash = tile.dataset.game; }));
+    window.addEventListener('hashchange',syncPage);
+    ['brand','homeButton','back'].forEach(id => byId(id).addEventListener('click',goHome));
+    byId('restart').addEventListener('click',() => resetGame(true));
+    ui.action.addEventListener('click',() => {
+      if (status === 'ready') startSnake();
+      else {
+        resetGame(true);
+        ui.gameTitle.focus({preventScroll:true});
+      }
+    });
+    ui.fullscreen.hidden = !document.fullscreenEnabled || !ui.player.requestFullscreen;
+    ui.fullscreen.addEventListener('click',async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await ui.player.requestFullscreen();
+      } catch { ui.fullscreen.hidden = true; }
+    });
+    document.addEventListener('fullscreenchange',() => {
+      ui.fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+    });
+
+    snakeCover();
+    const cover = byId('worldCover');
+    drawWorld(cover.getContext('2d'),cover.width,cover.height,{
+      x:10.5,z:9.6,angle:.3,gems:gemSpots.map(([x,z]) => ({x,z,collected:false}))
+    },1.8,true);
+    syncPage();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
