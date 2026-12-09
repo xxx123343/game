@@ -63,14 +63,50 @@
     .health-meter.low::before { background:#ff707f; }
     .fire { position:absolute; bottom:22px; right:18px; width:70px; height:70px; border:2px solid #fff; border-radius:50%; background:#9d224b; color:white; font-weight:900; touch-action:manipulation; user-select:none; }
     .fire:active { background:#d03766; }
+    .jump { position:absolute; right:102px; bottom:27px; width:64px; height:64px; border:2px solid #fff; border-radius:50%; background:#374779dd; color:#fff; font-weight:900; touch-action:manipulation; user-select:none; }
+    .jump:active { background:#5a72c9; }
+    .lock-hint { position:absolute; z-index:1; left:50%; bottom:150px; transform:translateX(-50%); padding:7px 12px; border:1px solid #ffffff38; border-radius:8px; background:#152027d9; color:#f8ecd0; text-align:center; font-size:11px; font-weight:800; pointer-events:none; white-space:nowrap; }
+    .lock-hint span { color:#aebfb7; font-size:9px; font-weight:700; }
+    .ammo-hud { position:absolute; z-index:1; left:50%; bottom:104px; transform:translateX(-50%); min-width:112px; padding:5px 10px; border-radius:9px; border:1px solid #ffffff3d; background:#152027e0; color:#fff7d8; text-align:center; font-weight:900; pointer-events:none; font-variant-numeric:tabular-nums; }
+    .ammo-hud b { font-size:21px; line-height:1; }
+    .ammo-hud span { font-size:13px; color:#cbd5c9; }
+    .ammo-hud i { font-style:normal; }
+    .ammo-hud small { display:block; margin-top:2px; color:#aebfb7; font-size:9px; }
+    .ammo-hud.reloading small { color:#ffd46f; }
+    .reload-btn { border:1px solid #ffffff2e; border-radius:5px; padding:2px 6px; background:#334252; color:#e8f1ee; font:inherit; font-size:9px; font-weight:800; }
+    .reload-btn:disabled { opacity:.4; }
+    .town-radar { position:absolute; z-index:1; top:12px; right:12px; width:clamp(100px,18vw,156px); padding:7px; border:1px solid #fff9; border-radius:12px; background:#152537db; color:#fff; font-size:10px; font-weight:900; pointer-events:none; }
+    .town-radar canvas { display:block; width:100%; height:auto; margin-top:4px; border-radius:7px; }
+    .town-hud { position:absolute; z-index:1; top:12px; left:12px; width:min(270px,54%); padding:9px; border:1px solid #ffffff59; border-radius:11px; background:#182531ed; color:#fff; font-size:11px; pointer-events:auto; }
+    .town-topline,.town-scoreline,.town-team-select { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .town-topline strong { color:#ffd365; font-size:18px; font-variant-numeric:tabular-nums; }
+    .town-scoreline { margin:4px 0; color:#dfdfd5; }
+    .town-status { min-height:16px; color:#ffdc89; font-weight:800; }
+    .town-team-select { margin:6px 0; }
+    .town-health { height:15px; position:relative; margin:4px 0; border-radius:5px; overflow:hidden; background:#ffffff2c; color:white; text-align:center; font-size:9px; line-height:15px; }
+    .town-health i { position:absolute; z-index:0; inset:0 auto 0 0; width:100%; background:#56bd78; }
+    .town-health span { position:relative; z-index:1; }
+
+    .team-choice,.town-shop button { border:1px solid #ffffff28; border-radius:6px; background:#334252; color:white; font:inherit; font-weight:800; padding:5px 7px; touch-action:manipulation; }
+    .team-choice.selected { background:#a96e36; border-color:#ffd175; }
+    .town-team-select strong { margin-left:auto; color:#8effbd; font-size:14px; }
+    .town-shop { display:grid; grid-template-columns:1fr; gap:4px; }
+    .town-shop button { text-align:left; display:flex; justify-content:space-between; align-items:center; }
+    .town-shop button small { color:#c9d3d1; font-size:9px; }
+    .town-shop button:disabled,.team-choice:disabled { opacity:.42; }
+    .town-loadout { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:5px; color:#b8d8e2; }
+    .town-action { position:absolute; z-index:2; right:18px; bottom:104px; min-width:96px; height:44px; padding:0 10px; border:2px solid #fff; border-radius:22px; background:#bd8d38ed; color:white; font-weight:900; touch-action:manipulation; user-select:none; }
+    .town-action:active { background:#e1ae4b; }
+    .town-radar { z-index:1; }
+    @media (max-width:600px) { .town-hud { width:min(208px,55%); padding:6px; font-size:10px; } .town-action { right:18px; bottom:102px; min-width:88px; height:40px; font-size:10px; } .town-shop button { padding:4px 5px; } .town-shop button small { font-size:8px; } }
     .veil { z-index:2; }
     .pad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,38px); justify-content:center; gap:4px; margin-top:11px; }
     .pad button { border:0; border-radius:8px; color:#263da9; background:#e6edff; font-weight:950; touch-action:manipulation; }
     .pad button:first-child { grid-column:2; }
     .pad button:nth-child(2) { grid-column:1; }
     .player:fullscreen { overflow:auto; border-radius:0; background:#f7fdff; }
-    @media (min-width:701px) and (hover:hover) and (pointer:fine) { .pad { display:none; } }
-    @media (max-width:600px) { .wrap { width:calc(100% - 28px); } .top { height:62px; } main { padding-top:20px; } .hero { min-height:155px; border-radius:21px; } .hero-art { right:-26px; opacity:.34; transform:translateY(-50%) rotate(-13deg) scale(.7); } .grid { gap:11px; } .tile { border-radius:15px; } .tile-footer { padding:12px 9px; } .tile-footer small { font-size:11px; } .play { width:24px; height:24px; font-size:10px; } }
+    @media (hover:hover) and (pointer:fine) { .fire,.jump,.town-action { display:none !important; } .ammo-hud { bottom:24px; } }
+    @media (max-width:600px) { .ammo-hud { display:none !important; } .wrap { width:calc(100% - 28px); } .top { height:62px; } main { padding-top:20px; } .hero { min-height:155px; border-radius:21px; } .hero-art { right:-26px; opacity:.34; transform:translateY(-50%) rotate(-13deg) scale(.7); } .grid { gap:11px; } .tile { border-radius:15px; } .tile-footer { padding:12px 9px; } .tile-footer small { font-size:11px; } .play { width:24px; height:24px; font-size:10px; } }
     @media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
   </style>
 </head>
@@ -98,6 +134,14 @@
             <span class="cover"><canvas id="worldCover" width="800" height="400" aria-hidden="true"></canvas></span>
             <span class="tile-footer"><span><strong>3D 方块试炼</strong><small>第一人称 · 方块对战</small></span><span class="play" aria-hidden="true">▶</span></span>
           </button>
+          <button class="tile" type="button" data-game="brawl">
+            <span class="cover"><canvas id="brawlCover" width="800" height="400" aria-hidden="true"></canvas></span>
+            <span class="tile-footer"><span><strong>3D 方块乱斗</strong><small>24 个人机 · 最后存活</small></span><span class="play" aria-hidden="true">▶</span></span>
+          </button>
+          <button class="tile" type="button" data-game="town">
+            <span class="cover"><canvas id="townCover" width="800" height="400" aria-hidden="true"></canvas></span>
+            <span class="tile-footer"><span><strong>炼狱小镇 · 爆破</strong><small>96 大地图 · 5v5 · 安包拆包 · 经济弹药</small></span><span class="play" aria-hidden="true">▶</span></span>
+          </button>
         </div>
       </section>
     </div>
@@ -105,6 +149,9 @@
       <div class="player-head">
         <button class="secondary" id="back" type="button">‹ 大厅</button>
         <h1 id="gameTitle" tabindex="-1"></h1>
+        <select class="secondary" id="difficulty" aria-label="人机难度" title="下局生效" hidden>
+          <option value="normal">普通</option><option value="hard" selected>困难</option><option value="expert">专家</option>
+        </select>
         <button class="secondary" id="restart" type="button">重开</button>
         <button class="secondary" id="fullscreen" type="button">全屏</button>
       </div>
@@ -117,6 +164,34 @@
           <div class="health-meter" id="healthMeter" role="meter" aria-label="玩家生命" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5"></div>
         </div>
         <button class="fire" id="fire" type="button" hidden>开火</button>
+        <button class="jump" id="jump" type="button" aria-label="跳跃" hidden>跳跃</button>
+        <div class="town-hud" id="townHud" hidden>
+          <div class="town-topline"><b id="townRound">第 1 回合 · 准备</b><strong id="townClock">15</strong></div>
+          <div class="town-scoreline"><span id="townScore">T 0 : 0 CT</span><span id="townAlive">5v5</span></div>
+          <div class="town-status" id="townBombStatus">选择阵营并购买装备</div>
+          <div class="town-health"><span id="townHealthText">15 / 15 HP</span><i id="townHealthBar"></i></div>
+          <div class="town-team-select">
+            <button type="button" data-team="T" class="team-choice selected" id="teamT">T 方</button>
+            <button type="button" data-team="CT" class="team-choice" id="teamCT">CT 方</button>
+            <strong id="townCash">$2400</strong>
+          </div>
+          <div class="town-shop">
+            <button type="button" data-buy="armor">护甲 <small>$300 · +5血</small></button>
+            <button type="button" data-buy="smg">冲锋枪 <small>$900 · 3/6伤</small></button>
+            <button type="button" data-buy="rifle">步枪 <small>$1800 · 6/10伤</small></button>
+          </div>
+          <div class="town-loadout"><span id="townLoadout">手枪 · 15 HP</span><button type="button" class="reload-btn" id="reloadBtn">换弹 R</button></div>
+        </div>
+        <div class="town-radar" id="townRadar" hidden>
+          <span>战术地图</span>
+          <canvas id="townMap" width="240" height="240" aria-label="爆破战术地图，显示 A/B 区、双方出生点和队员位置"></canvas>
+        </div>
+        <button class="town-action" id="townAction" type="button" hidden>按住互动</button>
+        <div class="ammo-hud" id="ammoHud" hidden>
+          <b id="ammoMag">12</b><span>/ <i id="ammoReserve">48</i></span>
+          <small id="ammoState">手枪</small>
+        </div>
+        <div class="lock-hint" id="lockHint" hidden>点击画面锁定鼠标 · Esc 释放<br><span>左键开火 · R 换弹</span></div>
         <div class="veil" id="veil" hidden><div class="veil-body"><p id="message"></p><button class="primary" id="action" type="button">开始游戏</button></div></div>
       </div>
       <div class="pad" id="pad" role="group" aria-label="方向控制" hidden>
@@ -134,10 +209,11 @@
     const byId = id => document.getElementById(id);
     const ui = Object.fromEntries([
       'lobby','player','stage','gameTitle','score','veil','message','action',
-      'gameCanvas','pad','joy','stick','instructions','fullscreen','combatHud','healthValue','healthMeter','fire'
+      'gameCanvas','pad','joy','stick','instructions','fullscreen','combatHud','healthValue','healthMeter','fire','jump','townRadar','townMap','townHud','townRound','townClock','townScore','townAlive','townBombStatus','townHealthText','townHealthBar','townCash','townLoadout','townAction','ammoHud','ammoMag','ammoReserve','ammoState','reloadBtn','lockHint','teamT','teamCT','difficulty'
     ].map(id => [id, byId(id)]));
     const context = ui.gameCanvas.getContext('2d');
     const tiles = [...document.querySelectorAll('[data-game]')];
+    const buyButtons = [...document.querySelectorAll('[data-buy]')];
     const keys = new Set();
     const controls = {
       ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right',
@@ -146,8 +222,7 @@
     const directions = {left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
     const gridSize = 19;
-    const arenaSize = 22;
-    const obstacles = [[4,5,3,3,1.6],[12,4,4,2,1.5],[17,8,2,4,2],[7,12,4,2,1.2],[3,17,2,2,1.8],[13,16,4,3,2]];
+    const duelObstacles = [[4,5,3,3,1.6],[12,4,4,2,1.5],[17,8,2,4,2],[7,12,4,2,1.2],[3,17,2,2,1.8],[13,16,4,3,2]];
     const patrolRoutes = [
       [[4,3],[6,3],[6,2],[4,2]],
       [[10.5,5],[8.5,5],[8.5,7],[10.5,7]],
@@ -158,14 +233,757 @@
       [[9,19],[11,19],[11,17],[9,17]],
       [[16,20],[14,20],[14,21.4],[16,21.4]]
     ];
+    const brawlTrack = [
+      [6,6],[12,6],[18,6],[24,6],[30,6],[36,6],
+      [42,6],[42,12],[42,18],[42,24],[42,30],[42,36],
+      [42,42],[36,42],[30,42],[24,42],[18,42],[12,42],
+      [6,42],[6,36],[6,30],[6,24],[6,18],[6,12]
+    ];
+    const arenas = {
+      world: {size:22,tile:2,obstacles:duelObstacles},
+      brawl: {size:48,tile:4,obstacles:[
+        [10,10,4,7,2],[18,10,5,3,2.3],[28,10,4,6,2],[35,12,3,6,1.7],
+        [11,22,5,4,2.2],[19,19,3,6,2.6],[27,18,4,6,2.1],[34,24,4,3,2.4],
+        [10,31,5,6,2],[18,32,4,5,2.3],[26,30,5,5,2],[34,32,4,5,1.8],
+        [13,2,4,2,1.6],[30,44,5,2,1.9],[2,19,2,4,1.7],[44,27,2,4,1.8]
+      ]}
+    };
+    const isCombat = name => name === 'world' || name === 'brawl';
+    const is3D = name => isCombat(name) || name === 'town';
+    const jumpGravity = 16;
+    const jumpImpulse = 6.4;
+    function jumpPlayer() {
+      if (!is3D(active) || status !== 'playing' || !world || world.jumping) return false;
+      if (world.townMode && world.phase === 'buy') return false;
+      world.jumpBase = world.town ? world.y : 0;
+      world.jumpHeight = .001;
+      world.jumpSpeed = jumpImpulse;
+      world.jumping = true;
+      return true;
+    }
+    function stepJump(dt) {
+      if (!is3D(active) || !world?.jumping) return;
+      world.jumpSpeed -= jumpGravity*dt;
+      world.jumpHeight = Math.max(0,world.jumpHeight+world.jumpSpeed*dt);
+      if (world.jumpHeight === 0) {
+        world.jumpSpeed = 0;
+        world.jumping = false;
+        world.jumpBase = world.town ? world.y : 0;
+      }
+    }
+    // Inferno-inspired town, enlarged to 96 x 96 with additional shops, rooftops and street furniture.
+    const town = {
+      size:96, tile:4, obstacles:[],
+      buildings:[
+        [0,0,34.7,5.3,7,'#cf9774'], [34.7,0,26.7,5.3,8,'#ead1a3'], [61.3,0,34.7,5.3,9,'#ead0a3'],
+        [0,5.3,8,50.7,6.5,'#e0b08b'], [0,56,8,34.7,6.5,'#d6ac87'], [88,5.3,8,85.3,8,'#d7ae89'],
+        [0,90.7,37.3,5.3,7,'#d29a72'], [37.3,90.7,26.7,5.3,6.5,'#d9b187'], [64,90.7,32,5.3,8,'#ce9878'],
+        [33.3,10.7,6.7,16,7.5,'#d8ac81'], [25.3,30.7,14.7,22.7,8,'#d89977'],
+        [8,34.7,6.7,18.7,5,'#c79a77'], [14.7,65.3,16,9.3,6,'#ddb286'], [32,68,8,14.7,5.6,'#dfaa80'],
+        [50.7,26.7,8,13.3,7,'#d49c76'], [50.7,48,14.7,24,8,'#daa480'], [76,48,12,24,8,'#e3ba89'],
+        [53.3,77.3,14.7,8,5,'#dba67e'], [76,74.7,12,9.3,6,'#cc9675'],
+        [12,14.7,6.7,5.3,2.4,'#dfad81'], [77.3,24,6.7,6.7,2.4,'#d6a077'], [65.3,48,9.3,6.7,2.4,'#dfb483'],
+        [55,7,7,5,2.4,'#e7c38f'], [68,78,6,5,2.4,'#d8ab7c']
+      ],
+      ramps:[
+        {x:13.3,z:20,w:4,d:7.3,height:2.4},
+        {x:78.7,z:30.7,w:4,d:7.3,height:2.4},
+        {x:68,z:54.7,w:4,d:7.3,height:2.4},
+        {x:56.5,z:12,w:3,d:5.5,height:2.4},
+        {x:69,z:83,w:3,d:5.5,height:2.4}
+      ],
+      props:[
+        [21.3,14.7,5.3,5.3,.65,'#b0957d'], [22.7,16,2.7,2.7,.92,'#b0957d'],
+        [29.3,22.7,2.7,2,1.26,'#a97045'], [62.7,24,2.9,2.1,1.35,'#a97045'],
+        [69.3,30.7,2.7,2.7,1.12,'#aa754f'], [81.3,40,2,2,1.23,'#a97045'],
+        [16,33.3,2,1.9,.94,'#a97045'], [22.7,52,2,1.5,1.05,'#a97045'],
+        [40,33,1.5,1.5,3.15,'#b79372'], [48,33,1.5,1.5,3.15,'#b79372'],
+        [13,8,2.5,1.6,.95,'#a97045'], [26,8,2.5,1.6,.95,'#a97045'],
+        [62,18,2.5,1.6,.95,'#a97045'], [66,42,2.5,1.6,.95,'#a97045'],
+        [46,8,2.5,1.6,.95,'#a97045'], [56,86,2.5,1.6,.95,'#a97045'],
+        [18,44,1.6,1.6,.95,'#a97045'], [42,64,1.4,1.4,1.1,'#a97045'],
+        [76,86,1.6,1.6,.95,'#a97045'], [40,42,1.5,1.5,.9,'#b0957d'],
+        [60,88,1.5,1.5,.9,'#a97045']
+      ],
+      decor:[
+        {type:'tree',x:12,z:8}, {type:'tree',x:28,z:12}, {type:'tree',x:64,z:20}, {type:'tree',x:66,z:44},
+        {type:'tree',x:12,z:60}, {type:'tree',x:58,z:86}, {type:'tree',x:42,z:20}, {type:'tree',x:72,z:70},
+        {type:'lamp',x:44,z:30}, {type:'lamp',x:44,z:55}, {type:'lamp',x:30,z:28}, {type:'lamp',x:68,z:16},
+        {type:'lamp',x:70,z:44}, {type:'lamp',x:20,z:60}, {type:'lamp',x:70,z:86}, {type:'lamp',x:16,z:55},
+        {type:'lamp',x:82,z:36},
+        {type:'stall',x:13,z:8}, {type:'stall',x:26,z:8}, {type:'stall',x:62,z:18},
+        {type:'stall',x:66,z:42}, {type:'stall',x:46,z:8}, {type:'stall',x:56,z:86},
+        {type:'bench',x:18,z:23}, {type:'bench',x:26,z:18}, {type:'bench',x:72,z:26}, {type:'bench',x:44,z:60},
+        {type:'barrel',x:18,z:40}, {type:'barrel',x:42,z:64}, {type:'barrel',x:76,z:86},
+        {type:'planter',x:20,z:24}, {type:'planter',x:28,z:24}, {type:'planter',x:60,z:24},
+        {type:'planter',x:68,z:24}, {type:'planter',x:46,z:9}
+      ],
+      callouts:[
+        {name:'MID',x:48,z:52}, {name:'BANANA',x:20,z:58}, {name:'CT',x:46,z:8},
+        {name:'T',x:48,z:82}, {name:'APPS',x:72,z:70}
+      ],
+      zones:[
+        ['A 点广场',58.7,17.3,29.3,29.3], ['B 点广场',8,5.3,25.3,24], ['警家',40,5.3,16,10.7],
+        ['香蕉道',14.7,29.3,10.7,38.7], ['香蕉道入口',8,54.7,32,10.7], ['中路',40,25.3,10.7,54.7],
+        ['公寓外廊',65.3,46.7,10.7,26.7], ['侧道',68,72,20,13.3], ['匪家',37.3,80,16,10.7]
+      ]
+    };
+    town.sites = {A:{x:73.3,z:32,radius:5.3}, B:{x:20.7,z:17.3,radius:5.3}};
+    town.spawns = {
+      CT:[[42.7,10.7],[46.7,10.7],[50.7,10.7],[41.3,13.3],[52,13.3]],
+      T:[[42.7,85.3],[46.7,85.3],[50.7,85.3],[40,85.3],[48,88]]
+    };
+    town.fountain = {x:21.3,z:14.7,w:5.3,d:5.3,h:.65};
+    town.radarGround = [
+      [40,5.3,16,85.3,'#52616b'], [5.3,37.3,85.3,16,'#52616b'],
+      [26.7,21.3,24,16,'#52616b'], [24,53.3,32,13.3,'#52616b'],
+      [14.7,26.7,10.7,38.7,'#52616b'], [56,24,17.3,12,'#52616b'],
+      [56,53.3,20,13.3,'#52616b'],
+      [8,5.3,25.3,24,'#dec8a6'], [58.7,17.3,29.3,29.3,'#dec8a6'], [37.3,80,16,10.7,'#dec8a6']
+    ];
+    town.obstacles = [
+      ...town.buildings.map(([x,z,w,d,h]) => [x,z,w,d,h+2]),
+      ...town.props.filter(([, , , ,h]) => h>=.9).map(([x,z,w,d,h]) => [x,z,w,d,h+.3])
+    ];
+    const onRect = (x,z,a,b,w,d) => x >= a && x <= a+w && z >= b && z <= b+d;
+
+    const WEAPONS = {
+      pistol:{name:'手枪',interval:.62,damage:2,head:4,range:14,mag:12,reserve:48,reload:1.2},
+      smg:{name:'冲锋枪',interval:.12,damage:3,head:6,range:18,mag:30,reserve:90,reload:1.7},
+      rifle:{name:'步枪',interval:.2,damage:6,head:10,range:32,mag:30,reserve:90,reload:2.2}
+    };
+    const BUY_PRICES = {armor:300,smg:900,rifle:1800};
+    const townTeam = () => ui.teamCT.classList.contains('selected') ? 'CT' : 'T';
+    const finePointer = (() => {
+      try { return window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches; }
+      catch { return false; }
+    })();
+    let townLockFailed = false;
+    function requestTownLock() {
+      if (!finePointer || townLockFailed || active !== 'town' || !world?.townMode || world.phase !== 'action' || world.dead) return;
+      if (document.pointerLockElement === ui.gameCanvas) return;
+      if (typeof ui.gameCanvas.requestPointerLock !== 'function') return;
+      try {
+        const result = ui.gameCanvas.requestPointerLock();
+        if (result && typeof result.catch === 'function') result.catch(() => { townLockFailed = true; updateLockHint(); });
+      } catch { townLockFailed = true; }
+    }
+    function exitTownLock() {
+      if (document.pointerLockElement && typeof document.exitPointerLock === 'function') document.exitPointerLock();
+    }
+    function updateLockHint() {
+      const locked = document.pointerLockElement === ui.gameCanvas;
+      const show = finePointer && !townLockFailed && typeof ui.gameCanvas.requestPointerLock === 'function' &&
+        active === 'town' && world?.townMode && world.phase === 'action' && !world.dead && !locked;
+      ui.lockHint.hidden = !show;
+    }
+
+    function createTown(team = 'T', prior = null) {
+      const attackSite = Math.random() < .5 ? 'A' : 'B';
+      const teamSpawn = town.spawns[team][0];
+      const world = {x:teamSpawn[0],z:teamSpawn[1],yaw:0,pitch:.06,y:0,jumpHeight:0,jumpSpeed:0,jumping:false,fallSpeed:0,
+        dead:false,spectateBot:null,onRoof:false,zone:null,town:true,townMode:true,arena:town,
+        phase:'buy',phaseTimer:15,actionTimer:135,hudTimer:0,round:prior?.round||1,
+        roundsT:prior?.roundsT||0,roundsCT:prior?.roundsCT||0,team,money:prior?.money??2400,
+        maxHp:15,hp:15,armor:false,weapon:'pistol',mag:12,reserve:48,reloading:0,reloadTotal:1.2,kills:0,bots:[],enemies:[],shots:[],tracers:[],
+        actionHold:false,trigger:false,attackSite,bomb:null,cooldown:0,muzzle:0,hitMarker:0,headHit:false,dmgFlash:0};
+      const teamBots = ['T','CT'].flatMap(side => town.spawns[side].map((spawn,i) => {
+        if (side===team && i===0) return null;
+        const weapon = i%3===1?'smg':i%3===2?'rifle':'pistol';
+        const ammo = WEAPONS[weapon];
+        return {id:`${side}${i}`,team:side,x:spawn[0],z:spawn[1],yaw:side==='T'?0:Math.PI,
+          hp:15,maxHp:15,armor:false,weapon,mag:ammo.mag,reserve:ammo.reserve,reloading:0,reloadTotal:ammo.reload,
+          cooldown:.4+i*.08,hitFlash:0,dead:false,speed:3.6+(i%3)*.28,
+          target:null,lastSeen:null,goal:null,path:[],searchDelay:0,scanDelay:i*.05,strafe:i%2?1:-1,turnDelay:.6+i*.15,
+          oa:i*1.25,defendSite:i%2?'B':'A',plantProgress:0};
+      }).filter(Boolean));
+      world.bots=teamBots;
+      world.enemies=teamBots;
+      const carrier = team==='T' ? 'player' : teamBots.find(bot=>bot.team==='T').id;
+      world.yaw = team==='T' ? 0 : Math.PI;
+      world.bomb={state:'carried',carrier,x:world.x,z:world.z,site:null,timer:0,plantProgress:0,planter:null,defuseProgress:0,defuser:null};
+      return world;
+    }
+
+    function startTownRound(prior = null, team = townTeam()) {
+      exitTownLock();
+      world = createTown(team,prior);
+      status = 'playing';
+      resetControls();
+      ui.veil.hidden = true;
+      updateScore();
+      updateTownHud();
+    }
+
+    function nextTownRound() {
+      startTownRound({round:world.round+1,roundsT:world.roundsT,roundsCT:world.roundsCT,money:world.money});
+      ui.gameTitle.focus({preventScroll:true});
+    }
+
+    function resetTownMatch() {
+      startTownRound(null);
+      ui.gameTitle.focus({preventScroll:true});
+    }
+
+    function switchTownTeam(team) {
+      if (active !== 'town' || !world?.townMode || world.phase !== 'buy' || team === world.team) return;
+      ui.teamT.classList.toggle('selected',team === 'T');
+      ui.teamCT.classList.toggle('selected',team === 'CT');
+      startTownRound({round:world.round,roundsT:world.roundsT,roundsCT:world.roundsCT,money:world.money},team);
+    }
+
+    function townSiteAt(x,z) {
+      for (const [name,sites] of Object.entries(town.sites)) {
+        if (Math.hypot(x-sites.x,z-sites.z) <= sites.radius) return name;
+      }
+      return null;
+    }
+
+    function townCarrier() {
+      if (world.bomb.carrier==='player') return world.dead ? null : world;
+      return world.bots.find(bot=>bot.id===world.bomb.carrier && bot.hp>0) || null;
+    }
+
+    function dropTownBomb(x,z) {
+      world.bomb.state = 'dropped';
+      world.bomb.carrier = null;
+      world.bomb.x = x;
+      world.bomb.z = z;
+      world.bomb.plantProgress = 0;
+      world.bomb.planter = null;
+    }
+
+    function plantTownBomb(site,x,z) {
+      Object.assign(world.bomb,{state:'planted',carrier:null,site,x,z,timer:40,plantProgress:0,planter:null,defuseProgress:0,defuser:null});
+      updateTownHud();
+    }
+
+    function cancelTownDefuse(owner) {
+      if (world.bomb.defuser===owner) {
+        world.bomb.defuser = null;
+        world.bomb.defuseProgress = 0;
+      }
+    }
+
+    function endTownRound(winner,reason) {
+      if (world.phase==='end') return;
+      world.phase = 'end';
+      status = 'ended';
+      exitTownLock();
+      if (winner==='T') world.roundsT++;
+      if (winner==='CT') world.roundsCT++;
+      world.money += winner===world.team ? 1000 : 500;
+      resetControls();
+      showVeil(`${reason}　T ${world.roundsT} : ${world.roundsCT} CT　资金 $${world.money}`,'下一回合');
+      updateTownHud();
+    }
+
+    function checkTownResult() {
+      if (world.phase!=='action') return;
+      const aliveT = (world.team==='T' && !world.dead) || world.bots.some(bot=>bot.team==='T' && bot.hp>0);
+      const aliveCT = (world.team==='CT' && !world.dead) || world.bots.some(bot=>bot.team==='CT' && bot.hp>0);
+      if (!aliveT && !aliveCT) return endTownRound('none','双方全员阵亡');
+      if (world.bomb.state==='planted') {
+        if (!aliveCT) endTownRound('T','CT 全员阵亡，炸弹无法拆除');
+        return;
+      }
+      if (!aliveT) endTownRound('CT','T 方全员阵亡');
+      else if (!aliveCT) endTownRound('T','CT 方全员阵亡');
+    }
+
+    function hurtTownPlayer(damage) {
+      if (world.dead || world.phase!=='action') return;
+      world.hp = Math.max(0,world.hp-damage);
+      world.dmgFlash = .25;
+      if (world.hp<=0) {
+        world.dead = true;
+        exitTownLock();
+        world.spectateBot = world.bots.find(bot=>bot.team===world.team && bot.hp>0) || null;
+        cancelTownDefuse('player');
+        world.trigger = false;
+        world.actionHold = false;
+        if (world.bomb.carrier==='player') dropTownBomb(world.x,world.z);
+      }
+      updateTownHud();
+    }
+
+    function hurtTownBot(bot,damage,byPlayer=false) {
+      if (!bot || bot.hp<=0 || world.phase!=='action') return;
+      bot.hp = Math.max(0,bot.hp-damage);
+      bot.hitFlash = .15;
+      if (bot.hp===0) {
+        bot.dead = true;
+        if (world.bomb.carrier===bot.id) dropTownBomb(bot.x,bot.z);
+        cancelTownDefuse(bot.id);
+        if (byPlayer) world.money += 300;
+      }
+      updateTownHud();
+      checkTownResult();
+    }
+
+    function buyTownItem(kind) {
+      if (active!=='town' || !world?.townMode || world.phase!=='buy') return;
+      const price = BUY_PRICES[kind];
+      if (world.money < price) return;
+      if (kind==='armor') {
+        if (world.armor) return;
+        world.armor = true;
+        world.maxHp = 20;
+        world.hp += 5;
+      } else {
+        if (world.weapon===kind) return;
+        const profile = WEAPONS[kind];
+        world.weapon = kind;
+        world.mag = profile.mag;
+        world.reserve = profile.reserve;
+        world.reloading = 0;
+        world.reloadTotal = profile.reload;
+      }
+      world.money -= price;
+      updateTownHud();
+      updateTownAmmo();
+    }
+
+    function townCanSee(x,z,targetX,targetZ,dist) {
+      const dx = targetX-x, dz = targetZ-z;
+      return nearestCover([x,.99,z],[dx,0,dz],dist) >= dist-.02;
+    }
+
+    function townNearestEnemy(bot,range) {
+      let best = null, bestDistance = range;
+      for (const other of world.bots) {
+        if (other.team===bot.team || other.hp<=0) continue;
+        const distance = Math.hypot(other.x-bot.x,other.z-bot.z);
+        if (distance>=bestDistance) continue;
+        if (!townCanSee(bot.x,bot.z,other.x,other.z,distance)) continue;
+        best = {actor:other,kind:'bot',distance};
+        bestDistance = distance;
+      }
+      if (bot.team!==world.team && !world.dead) {
+        const distance = Math.hypot(world.x-bot.x,world.z-bot.z);
+        if (distance<bestDistance && townCanSee(bot.x,bot.z,world.x,world.z,distance)) {
+          best = {actor:world,kind:'player',distance};
+        }
+      }
+      return best;
+    }
+
+    function townEnemyNear(bot,range) {
+      for (const other of world.bots) {
+        if (other.team===bot.team || other.hp<=0) continue;
+        const distance = Math.hypot(other.x-bot.x,other.z-bot.z);
+        if (distance<range && townCanSee(bot.x,bot.z,other.x,other.z,distance)) return true;
+      }
+      if (bot.team!==world.team && !world.dead) {
+        const distance = Math.hypot(world.x-bot.x,world.z-bot.z);
+        if (distance<range && townCanSee(bot.x,bot.z,world.x,world.z,distance)) return true;
+      }
+      return false;
+    }
+
+    function startBotReload(bot) {
+      const profile = WEAPONS[bot.weapon];
+      if (bot.reloading>0 || bot.mag>=profile.mag || bot.reserve<=0) return;
+      bot.reloading = profile.reload*.9;
+      bot.reloadTotal = bot.reloading;
+    }
+
+    function stepBotAmmo(bot,dt) {
+      if (bot.reloading<=0) return;
+      bot.reloading = Math.max(0,bot.reloading-dt);
+      if (bot.reloading===0) {
+        const profile = WEAPONS[bot.weapon];
+        const loaded = Math.min(profile.mag-bot.mag,bot.reserve);
+        bot.mag += loaded;
+        bot.reserve -= loaded;
+      }
+    }
+
+    function townBotFire(bot,enemy) {
+      const weapon = WEAPONS[bot.weapon];
+      if (bot.reloading>0) return;
+      if (bot.mag<=0) { startBotReload(bot); return; }
+      if (bot.cooldown>0) return;
+      bot.cooldown = weapon.interval*1.9+Math.random()*.25;
+      bot.mag--;
+      if (bot.mag===0) startBotReload(bot);
+      const target = enemy.actor;
+      world.tracers.push({x1:bot.x,z1:bot.z,x2:target.x,z2:target.z,life:.075,team:bot.team});
+      if (Math.random() > Math.max(.22,.72-enemy.distance*.022)) return;
+      const damage = Math.random()<.1 ? weapon.head : weapon.damage;
+      if (enemy.kind==='player') hurtTownPlayer(damage);
+      else hurtTownBot(target,damage,false);
+    }
+
+    function townBotGoal(bot) {
+      const bomb = world.bomb;
+      if (bot.team==='T') {
+        if (bomb.state==='planted') return {x:bomb.x,z:bomb.z};
+        if (bomb.state==='dropped') return {x:bomb.x,z:bomb.z};
+        return town.sites[world.attackSite];
+      }
+      if (bomb.state==='planted') return {x:bomb.x,z:bomb.z};
+      return town.sites[bot.defendSite];
+    }
+
+    function townBotMoveTo(bot,goal,dt,radius=2) {
+      const gx = goal.x+Math.cos(bot.oa)*radius, gz = goal.z+Math.sin(bot.oa)*radius;
+      if (!bot.goal || Math.hypot(bot.goal.x-gx,bot.goal.z-gz)>1.4) {
+        bot.goal = {x:gx,z:gz};
+        bot.path.length = 0;
+        bot.searchDelay = 0;
+      }
+      followRoute(bot,bot.goal,dt);
+      const dx = gx-bot.x, dz = gz-bot.z;
+      if (Math.hypot(dx,dz)>.15) bot.yaw = Math.atan2(dx,dz);
+    }
+
+    function stepTownBots(dt) {
+      const bomb = world.bomb;
+      for (const bot of world.bots) {
+        if (bot.hp<=0) continue;
+        stepBotAmmo(bot,dt);
+        bot.cooldown = Math.max(0,bot.cooldown-dt);
+        bot.hitFlash = Math.max(0,bot.hitFlash-dt);
+        bot.searchDelay -= dt;
+        bot.turnDelay -= dt;
+        if (bot.turnDelay<=0) { bot.strafe *= -1; bot.turnDelay = .7+Math.random()*.8; }
+
+        // T carrier plants inside a site; others escort or retrieve a dropped bomb.
+        if (bot.team==='T') {
+          if (bomb.state==='carried' && bomb.carrier===bot.id) {
+            const site = townSiteAt(bot.x,bot.z);
+            if (site) {
+              if (bomb.planter!==bot.id) { bomb.planter = bot.id; bomb.plantProgress = 0; }
+              bomb.plantProgress += dt;
+              if (bomb.plantProgress>=3) plantTownBomb(site,bot.x,bot.z);
+            } else {
+              townBotMoveTo(bot,town.sites[world.attackSite],dt,.4);
+            }
+          } else if (bomb.state==='dropped') {
+            if (Math.hypot(bot.x-bomb.x,bot.z-bomb.z)<.6) {
+              bomb.state = 'carried'; bomb.carrier = bot.id; bomb.x = bot.x; bomb.z = bot.z;
+            } else townBotMoveTo(bot,{x:bomb.x,z:bomb.z},dt,0);
+          } else if (bomb.state!=='planted') {
+            townBotMoveTo(bot,town.sites[world.attackSite],dt,2.5);
+          } else {
+            townBotMoveTo(bot,{x:bomb.x,z:bomb.z},dt,5);
+          }
+        } else if (bomb.state==='planted') {
+          const distance = Math.hypot(bomb.x-bot.x,bomb.z-bot.z);
+          if (distance<1.7 && !townEnemyNear(bot,7)) {
+            bomb.defuseFrame = true;
+            if (!bomb.defuseTick) {
+              bomb.defuseTick = true;
+              bomb.defuser = bot.id;
+              bomb.defuseProgress += dt;
+              if (bomb.defuseProgress>=7) return endTownRound('CT','炸弹已拆除');
+            }
+            continue;
+          }
+          if (distance<1.7) continue;
+          townBotMoveTo(bot,{x:bomb.x,z:bomb.z},dt,.3);
+        } else {
+          townBotMoveTo(bot,town.sites[bot.defendSite],dt,3);
+        }
+
+        const enemy = townNearestEnemy(bot,WEAPONS[bot.weapon].range);
+        if (!enemy) continue;
+        bot.yaw = Math.atan2(enemy.actor.x-bot.x,enemy.actor.z-bot.z);
+        townBotFire(bot,enemy);
+        if (!(bomb.state==='carried' && bomb.carrier===bot.id && townSiteAt(bot.x,bot.z))) {
+          const d = enemy.distance;
+          const travel = bot.speed*dt;
+          if (d>10) {
+            if (!moveBot(bot,enemy.actor.x-bot.x,enemy.actor.z-bot.z,travel)) bot.strafe *= -1;
+          } else if (d<3) {
+            if (!moveBot(bot,bot.x-enemy.actor.x,bot.z-enemy.actor.z,travel)) bot.strafe *= -1;
+          } else {
+            const dx = enemy.actor.x-bot.x, dz = enemy.actor.z-bot.z;
+            if (!moveBot(bot,-dz*bot.strafe,dx*bot.strafe,travel*.8)) bot.strafe *= -1;
+          }
+        }
+      }
+    }
+
+    function stepTownActionHold(dt) {
+      const bomb = world.bomb;
+      if (world.dead || world.phase!=='action') return;
+      const holding = keys.has('KeyE') || world.actionHold;
+      const still = Math.hypot(world.moveX||0,world.moveZ||0) < .015 && !world.jumping;
+      const nearSite = townSiteAt(world.x,world.z);
+      const nearPlanted = world.bomb.state==='planted' && Math.hypot(world.x-world.bomb.x,world.z-world.bomb.z)<1.9;
+      if (holding && (nearSite || nearPlanted)) world.reloading = 0;
+      if (world.team==='T') {
+        if (bomb.state==='dropped' && Math.hypot(world.x-bomb.x,world.z-bomb.z)<1.2) {
+          bomb.state = 'carried'; bomb.carrier = 'player'; bomb.x = world.x; bomb.z = world.z;
+          updateTownHud();
+        }
+        if (bomb.state==='carried' && bomb.carrier==='player') {
+          bomb.x = world.x; bomb.z = world.z;
+          const site = townSiteAt(world.x,world.z);
+          if (site && holding && still && world.y===0 && !world.onRoof) {
+            if (bomb.planter!=='player') { bomb.planter = 'player'; bomb.plantProgress = 0; }
+            bomb.plantProgress += dt;
+            if (bomb.plantProgress>=3) plantTownBomb(site,world.x,world.z);
+          } else if (bomb.planter==='player') {
+            bomb.planter = null;
+            bomb.plantProgress = 0;
+          }
+        }
+      } else if (bomb.state==='planted') {
+        const distance = Math.hypot(world.x-bomb.x,world.z-bomb.z);
+        if (distance<1.9 && holding && still) {
+          bomb.defuseFrame = true;
+          if (!bomb.defuseTick) {
+            bomb.defuseTick = true;
+            bomb.defuser = 'player';
+            bomb.defuseProgress += dt;
+            if (bomb.defuseProgress>=7) endTownRound('CT','炸弹已拆除');
+          }
+        }
+      } else cancelTownDefuse('player');
+    }
+
+    function startTownReload() {
+      if (active!=='town' || !world?.townMode || status!=='playing') return;
+      if (world.phase!=='action' || world.dead || world.reloading>0) return;
+      const profile = WEAPONS[world.weapon];
+      if (world.mag>=profile.mag || world.reserve<=0) return;
+      world.reloading = profile.reload;
+      world.reloadTotal = profile.reload;
+      cancelTownDefuse('player');
+      if (world.bomb.planter==='player') { world.bomb.planter = null; world.bomb.plantProgress = 0; }
+      updateTownAmmo();
+    }
+
+    function finishTownReload() {
+      const profile = WEAPONS[world.weapon];
+      const missing = profile.mag-world.mag;
+      const loaded = Math.min(missing,world.reserve);
+      world.mag += loaded;
+      world.reserve -= loaded;
+      world.reloading = 0;
+      updateTownAmmo();
+    }
+
+    function updateTownAmmo() {
+      if (!world?.townMode) return;
+      const profile = WEAPONS[world.weapon];
+      ui.ammoMag.textContent = world.mag;
+      ui.ammoReserve.textContent = world.reserve;
+      ui.ammoMag.style.color = world.mag<=profile.mag*.25 ? '#ff8d78' : '#fff7d8';
+      ui.ammoState.textContent = world.reloading>0
+        ? `换弹中 ${world.reloading.toFixed(1)}s`
+        : profile.name;
+      ui.ammoHud.classList.toggle('reloading',world.reloading>0);
+    }
+
+    function fireTown() {
+      if (active!=='town' || status!=='playing' || !world.townMode || world.phase!=='action' || world.dead || world.cooldown>0) return;
+      if (world.reloading>0) return;
+      if (world.mag<=0) { startTownReload(); return; }
+      const weapon = WEAPONS[world.weapon];
+      world.cooldown = weapon.interval;
+      world.muzzle = .09;
+      world.mag--;
+      updateTownAmmo();
+      if (world.mag===0) startTownReload();
+      cancelTownDefuse('player');
+      if (world.bomb.planter==='player') { world.bomb.planter = null; world.bomb.plantProgress = 0; }
+      const eye = eyeHeight+(world.y||0)+(world.jumpHeight||0);
+      const pitch = Math.cos(world.pitch);
+      const origin = [world.x,eye,world.z];
+      const direction = [Math.sin(world.yaw)*pitch,-Math.sin(world.pitch),-Math.cos(world.yaw)*pitch];
+      let nearest = nearestCover(origin,direction,42);
+      let target = null, headHit = false;
+      for (const bot of world.bots) {
+        if (bot.team===world.team || bot.hp<=0) continue;
+        const cos = Math.cos(bot.yaw), sin = Math.sin(bot.yaw);
+        const toLocal = ([x,y,z]) => [x*cos-z*sin,y,x*sin+z*cos];
+        const localOrigin = toLocal([world.x-bot.x,eye,world.z-bot.z]);
+        const localDirection = toLocal(direction);
+        const head = rayBox(localOrigin,localDirection,[-.315,1.16,-.305],[.315,1.74,.305],nearest);
+        const body = rayBox(localOrigin,localDirection,[-.33,0,-.31],[.33,1.16,.31],nearest);
+        const distance = Math.min(head,body);
+        if (distance>=nearest) continue;
+        target = bot; headHit = head<=body; nearest = distance;
+      }
+      world.hitMarker = headHit ? .32 : .15;
+      world.headHit = headHit;
+      if (!target) return;
+      hurtTownBot(target,headHit?weapon.head:weapon.damage,true);
+    }
+
+    function stepTownGame(dt) {
+      if (!world.townMode || status!=='playing') return;
+      if (world.tracers.length) world.tracers = world.tracers.filter(tracers=>{tracers.life-=dt;return tracers.life>0;});
+      if (world.reloading>0) {
+        world.reloading = Math.max(0,world.reloading-dt);
+        if (world.reloading===0) finishTownReload();
+      }
+      if (world.phase==='buy') {
+        world.phaseTimer = Math.max(0,world.phaseTimer-dt);
+        if (world.phaseTimer===0) { world.phase='action'; world.actionTimer=135; }
+        world.hudTimer -= dt;
+        if (world.hudTimer<=0) { world.hudTimer=.12; updateTownHud(); }
+        return;
+      }
+      if (world.phase!=='action') return;
+      if (world.trigger) fireTown();
+      world.bomb.defuseFrame = false;
+      world.bomb.defuseTick = false;
+      stepTownActionHold(dt);
+      stepTownBots(dt);
+      if (!world.bomb.defuseFrame && world.bomb.defuseProgress>0) {
+        world.bomb.defuseProgress = 0;
+        world.bomb.defuser = null;
+      }
+      const bomb = world.bomb;
+      if (bomb.state==='carried') {
+        const carrier = townCarrier();
+        if (carrier) { bomb.x = carrier.x; bomb.z = carrier.z; }
+      } else if (bomb.state==='planted') {
+        bomb.timer = Math.max(0,bomb.timer-dt);
+        if (bomb.timer===0) return endTownRound('T','炸弹爆炸，T 方获胜');
+      } else if (bomb.state==='dropped') {
+        if (world.team==='T' && !world.dead && Math.hypot(world.x-bomb.x,world.z-bomb.z)<1.1) {
+          bomb.state='carried'; bomb.carrier='player';
+        }
+      }
+      if (bomb.state!=='planted') {
+        world.actionTimer = Math.max(0,world.actionTimer-dt);
+        if (world.actionTimer===0) return endTownRound('CT','时间耗尽，T 方未完成安放');
+      }
+      checkTownResult();
+      world.hudTimer -= dt;
+      if (world.hudTimer<=0) { world.hudTimer=.12; updateTownHud(); }
+    }
+
+    function updateTownHud() {
+      if (!world || !world.townMode) return;
+      const bomb = world.bomb;
+      const aliveT = (world.team==='T' && !world.dead) + world.bots.filter(bot=>bot.team==='T'&&bot.hp>0).length;
+      const aliveCT = (world.team==='CT' && !world.dead) + world.bots.filter(bot=>bot.team==='CT'&&bot.hp>0).length;
+      const phaseLabel = world.phase==='buy' ? '准备阶段' : world.phase==='action' ? (bomb.state==='planted'?'炸弹倒计时':'交战阶段') : '回合结束';
+      ui.townRound.textContent = `第 ${world.round} 回合 · ${phaseLabel}`;
+      const clock = world.phase==='buy' ? Math.ceil(world.phaseTimer) : world.phase==='action' ? Math.ceil(bomb.state==='planted'?bomb.timer:world.actionTimer) : null;
+      ui.townClock.textContent = clock===null ? '—' : clock;
+      ui.townClock.style.color = bomb.state==='planted' ? '#ff8b78' : '#ffd365';
+      ui.townScore.textContent = `T ${world.roundsT} : ${world.roundsCT} CT`;
+      ui.townAlive.textContent = `T ${aliveT} · CT ${aliveCT}`;
+      let status;
+      if (world.phase==='buy') status = '准备阶段 · 购买装备（无法移动），15 秒后开战';
+      else if (world.phase==='end') status = '回合结束';
+      else if (world.dead) status = '你已阵亡 · 观战中';
+      else if (bomb.state==='planted') status = `炸弹已安放 ${bomb.site} 区 · ${Math.ceil(bomb.timer)} 秒` + (bomb.defuseProgress>0?` · 拆弹 ${bomb.defuseProgress.toFixed(1)}/7`:'');
+      else if (bomb.state==='dropped') status = world.team==='T' ? '炸弹掉落 · 靠近拾取' : '炸弹掉落';
+      else if (world.team==='T') status = bomb.carrier==='player' ? (townSiteAt(world.x,world.z) ? `已在 ${townSiteAt(world.x,world.z)} 区 · 按住 E 安放` : '携带炸弹 · 前往 A 或 B 区') : '炸弹由队友携带';
+      else status = '守住 A/B 区，阻止 T 方安放';
+      if (world.team==='T' && bomb.state==='carried' && bomb.carrier==='player' && townSiteAt(world.x,world.z)) {
+        status += ` · 安放 ${(bomb.plantProgress/3*100|0)}%`;
+      }
+      ui.townBombStatus.textContent = status;
+      ui.townCash.textContent = `$${world.money}`;
+      ui.townHealthText.textContent = world.dead ? '已阵亡' : `${world.hp} / ${world.maxHp} HP`;
+      ui.townHealthBar.style.width = `${world.hp/world.maxHp*100}%`;
+      ui.townHealthBar.style.background = world.hp/world.maxHp<=.35 ? '#e95e66' : '#56bd78';
+      ui.townLoadout.textContent = `${WEAPONS[world.weapon].name} ${world.reloading>0?`换弹 ${world.reloading.toFixed(1)}s`:`${world.mag}/${world.reserve}`} · ${world.armor?'护甲':'无甲'}`;
+      updateTownAmmo();
+      const profile = WEAPONS[world.weapon];
+      ui.reloadBtn.disabled = world.phase!=='action' || world.dead || world.reloading>0 ||
+        world.mag>=profile.mag || world.reserve<=0;
+      ui.teamT.classList.toggle('selected',world.team==='T');
+      ui.teamCT.classList.toggle('selected',world.team==='CT');
+      ui.teamT.disabled = world.phase!=='buy';
+      ui.teamCT.disabled = world.phase!=='buy';
+      for (const button of buyButtons) {
+        const kind = button.dataset.buy;
+        const price = BUY_PRICES[kind];
+        const owned = kind==='armor' ? world.armor : world.weapon===kind;
+        button.disabled = world.phase!=='buy' || owned || world.money<price;
+      }
+      const site = townSiteAt(world.x,world.z);
+      let action = null;
+      if (world.phase==='action' && !world.dead) {
+        if (world.team==='T' && bomb.state==='carried' && bomb.carrier==='player' && site && world.y===0) action = '安放炸弹 · 按住';
+        else if (world.team==='T' && bomb.state==='dropped' && Math.hypot(world.x-bomb.x,world.z-bomb.z)<1.2) action = '拾取炸弹';
+        else if (world.team==='CT' && bomb.state==='planted' && Math.hypot(world.x-bomb.x,world.z-bomb.z)<1.9) action = '拆除炸弹 · 按住';
+      }
+      ui.townAction.hidden = !action;
+      if (action) ui.townAction.textContent = action;
+      updateLockHint();
+    }
+
+    function townSurface(x,z) {
+      for (const [a,b,w,d,height] of town.buildings) {
+        if (onRect(x,z,a,b,w,d)) return {height,roof:true};
+      }
+      for (const [a,b,w,d,height] of town.props) {
+        if (onRect(x,z,a,b,w,d)) return {height,roof:false};
+      }
+      for (const ramp of town.ramps) {
+        if (onRect(x,z,ramp.x,ramp.z,ramp.w,ramp.d)) {
+          return {height:ramp.height*(1-(z-ramp.z)/ramp.d),roof:false};
+        }
+      }
+      const half = town.size/2, streetWidth = 12;
+      if (Math.abs(x-half)<streetWidth/2 || Math.abs(z-half)<streetWidth/2) return {height:0,roof:false};
+      if (x<half && z<half) return {height:0,roof:false};
+      return {height:0,roof:false};
+    }
+
+    function stepTown(x,z,dt) {
+      function tryMove(nextX,nextZ) {
+        const surface = townSurface(nextX,nextZ);
+        const clearance = .025+Math.hypot(nextX-world.x,nextZ-world.z)*.57;
+        const feetHeight = world.y+(world.jumpHeight||0);
+        if (surface.height > feetHeight+clearance) return;
+        world.x = nextX;
+        world.z = nextZ;
+        if (!world.jumping && surface.height <= world.y+clearance) world.y = Math.max(world.y,surface.height);
+      }
+      tryMove(clamp(x,actorRadius,town.size-actorRadius),world.z);
+      tryMove(world.x,clamp(z,actorRadius,town.size-actorRadius));
+      const surface = townSurface(world.x,world.z);
+      if (!world.jumping && world.y > surface.height) {
+        world.fallSpeed += 15*dt;
+        world.y = Math.max(surface.height,world.y-world.fallSpeed*dt);
+      }
+      if (world.y <= surface.height) world.fallSpeed = 0;
+      if (world.jumping && world.jumpHeight === 0) world.jumping = false;
+      const zone = town.zones.find(([,a,b,w,d]) => onRect(world.x,world.z,a,b,w,d))?.[0] || '连接巷';
+      if (world.onRoof !== surface.roof || world.zone !== zone) {
+        world.onRoof = surface.roof;
+        world.zone = zone;
+      }
+      updateScore();
+    }
     const eyeHeight = 1.55;
     const maxHealth = 5;
     const enemyHealth = 2;
     const actorRadius = .34;
-    const makeEnemies = () => patrolRoutes.map((route,i) => {
-      const [x,z] = route[0];
-      return {x,z,route,nextWaypoint:1,hp:enemyHealth,windup:0,cooldown:1.2+i*.26,hitFlash:0};
-    });
+    const difficultyProfiles = {
+      normal:{label:'普通',speed:1,scan:.30,memory:3.5,windup:1,recovery:1},
+      hard:{label:'困难',speed:1.19,scan:.20,memory:4.5,windup:.81,recovery:.86},
+      expert:{label:'专家',speed:1.36,scan:.12,memory:5.5,windup:.66,recovery:.72}
+    };
+    const botMovement = [
+      {near:2.4,far:4.8,turnInterval:1.2},
+      {near:3.2,far:6.5,turnInterval:1.65},
+      {near:4.1,far:8,turnInterval:2.1}
+    ];
+    function makeEnemies(brawl, profile) {
+      const routes = brawl ? brawlTrack.map(() => brawlTrack) : patrolRoutes;
+      return routes.map((route,i) => {
+        const start = brawl ? i : 0;
+        const [x,z] = route[start];
+        return {x,z,route,nextWaypoint:(start+1)%route.length,speed:(brawl ? 1.65+(i%7)*.21 : 1.45)*profile.speed,
+          hp:enemyHealth,windup:0,cooldown:brawl ? .8+(i%9)*.24 : 1.2+i*.26,hitFlash:0,target:null,
+          lastSeen:null,memory:0,path:[],searchDelay:0,scanDelay:i%6*profile.scan/6,strafe:i%2 ? 1 : -1,
+          movement:botMovement[i%botMovement.length],turnDelay:.55+(i%5)*.18};
+      });
+    }
     const joystick = {id:null,x:0,z:0};
     let active = '', status = 'ready', snake, world, lastTime = 0, snakeTime = 0, swipe;
     let best = 0;
@@ -291,13 +1109,22 @@
       }
     }
 
-    function newWorld() {
-      world = {x:10.5,z:9.5,yaw:0,pitch:.06,hp:maxHealth,enemies:makeEnemies(),shots:[],remaining:patrolRoutes.length,
+    function createWorld(mode, difficulty = 'hard') {
+      const brawl = mode === 'brawl';
+      const profile = difficultyProfiles[difficulty];
+      const enemies = makeEnemies(brawl,profile);
+      return {x:brawl ? 24 : 10.5,z:brawl ? 26 : 9.5,yaw:0,pitch:.06,jumpHeight:0,jumpSpeed:0,jumping:false,hp:maxHealth,
+        arena:arenas[mode],brawl,profile,enemies,shots:[],remaining:enemies.length,kills:0,
         cooldown:0,muzzle:0,hitMarker:0,damageFlash:0};
+    }
+
+    function newWorld() {
+      world = createWorld(active,ui.difficulty.value || 'hard');
     }
 
     function canMove(x,z,movingEnemy = null) {
       const radius = actorRadius;
+      const {size:arenaSize,obstacles} = world.arena;
       return x >= radius && x <= arenaSize-radius && z >= radius && z <= arenaSize-radius &&
         !obstacles.some(([a,b,w,d]) => x > a-radius && x < a+w+radius && z > b-radius && z < b+d+radius) &&
         (!movingEnemy || Math.hypot(x-world.x,z-world.z) >= radius*2) &&
@@ -308,7 +1135,7 @@
       const [targetX,targetZ] = enemy.route[enemy.nextWaypoint];
       const dx = targetX-enemy.x, dz = targetZ-enemy.z;
       const distance = Math.hypot(dx,dz);
-      const travel = dt*1.45;
+      const travel = dt*enemy.speed;
       const fraction = distance <= travel ? 1 : travel/distance;
       const x = enemy.x+dx*fraction, z = enemy.z+dz*fraction;
       if (!canMove(x,z,enemy)) return;
@@ -336,82 +1163,256 @@
     }
 
     function nearestCover(origin, direction, limit) {
-      return obstacles.reduce((nearest,[x,z,w,d,h]) => Math.min(nearest,
+      return world.arena.obstacles.reduce((nearest,[x,z,w,d,h]) => Math.min(nearest,
         rayBox(origin,direction,[x,0,z],[x+w,h,z+d],nearest)),limit);
     }
 
     function firePlayer() {
-      if (active !== 'world' || status !== 'playing' || world.cooldown > 0) return;
+      if (!isCombat(active) || status !== 'playing' || world.cooldown > 0) return;
       world.cooldown = .28;
       world.muzzle = .09;
       const pitch = Math.cos(world.pitch);
       const origin = [world.x,eyeHeight,world.z];
       const direction = [Math.sin(world.yaw)*pitch,-Math.sin(world.pitch),-Math.cos(world.yaw)*pitch];
       let nearest = nearestCover(origin,direction,32);
-      let target;
+      let target, headHit;
       for (const enemy of world.enemies) {
         if (!enemy.hp) continue;
-        const {x,z} = enemy;
-        const distance = rayBox(origin,direction,[x-.33,0,z-.33],[x+.33,1.74,z+.33],nearest);
+        // Use the same orientation as the rendered enemy.
+        const facing = enemyFacing(enemy,world);
+        const cos = Math.cos(facing), sin = Math.sin(facing);
+        const toLocal = ([x,y,z]) => [x*cos-z*sin,y,x*sin+z*cos];
+        const localOrigin = toLocal([world.x-enemy.x,eyeHeight,world.z-enemy.z]);
+        const localDirection = toLocal(direction);
+        const head = rayBox(localOrigin,localDirection,[-.315,1.16,-.305],[.315,1.74,.305],nearest);
+        const body = rayBox(localOrigin,localDirection,[-.33,0,-.31],[.33,1.16,.31],nearest);
+        const distance = Math.min(head,body);
         if (distance >= nearest) continue;
         target = enemy;
+        headHit = head <= body;
         nearest = distance;
       }
       if (!target) return;
-      target.hp--;
+      target.hp = Math.max(0,target.hp-(headHit ? 2 : 1));
       target.hitFlash = .15;
-      world.hitMarker = .17;
-      if (target.hp === 0) world.remaining--;
+      world.hitMarker = headHit ? .36 : .17;
+      world.headHit = headHit;
+      if (target.hp === 0) {
+        world.remaining--;
+        world.kills++;
+      }
       updateScore();
-      if (world.remaining === 0) endGame('过关！已击败全部敌人');
+      checkCombatResult();
     }
 
-    function launchEnemyShot(enemy, dx, dz, distance) {
-      world.shots.push({x:enemy.x,z:enemy.z,dx:dx/distance,dz:dz/distance,life:2.4});
+    function checkCombatResult() {
+      if (world.hp <= 0) endGame(world.brawl ? `乱斗结束 · 第 ${world.remaining+1} 名` : '挑战失败 · 生命耗尽');
+      else if (world.remaining === 0) endGame(world.brawl ? '乱斗获胜！你是最后的幸存者' : '过关！已击败全部敌人');
+    }
+
+    function enemyFacing(enemy, scene) {
+      const target = enemy.lastSeen || scene;
+      return Math.atan2(target.x-enemy.x,target.z-enemy.z);
+    }
+
+    function visibleTarget(enemy, target, range) {
+      if (!target?.hp || enemy === target) return false;
+      const dx = target.x-enemy.x, dz = target.z-enemy.z;
+      const distance = Math.hypot(dx,dz);
+      return distance > .001 && distance <= range &&
+        nearestCover([enemy.x,.99,enemy.z],[dx,0,dz],1) === 1;
+    }
+
+    function pickTarget(enemy, range) {
+      let closest = null;
+      let best = range;
+      for (const target of world.brawl ? [world,...world.enemies] : [world]) {
+        if (!visibleTarget(enemy,target,best)) continue;
+        best = Math.hypot(target.x-enemy.x,target.z-enemy.z);
+        closest = target;
+      }
+      return closest;
+    }
+
+    const navigationGrids = new WeakMap();
+    function findRoute(arena, from, to) {
+      const {size,obstacles} = arena;
+      const index = (x,z) => clamp(Math.floor(z),0,size-1)*size+clamp(Math.floor(x),0,size-1);
+      let grid = navigationGrids.get(arena);
+      if (!grid) {
+        const margin = actorRadius+.12;
+        grid = Array.from({length:size*size},(_,i) => {
+          const x = i%size+.5, z = Math.floor(i/size)+.5;
+          return !obstacles.some(([a,b,w,d]) => x > a-margin && x < a+w+margin && z > b-margin && z < b+d+margin);
+        });
+        navigationGrids.set(arena,grid);
+      }
+      const start = index(from.x,from.z), goal = index(to.x,to.z);
+      if (start === goal || !grid[goal]) return [];
+      const parent = new Int16Array(grid.length).fill(-1);
+      const queue = [start];
+      parent[start] = start;
+      for (let i=0; i<queue.length && parent[goal] === -1; i++) {
+        const cell = queue[i], x = cell%size;
+        const neighbors = [cell-size,cell+size];
+        if (x>0) neighbors.push(cell-1);
+        if (x<size-1) neighbors.push(cell+1);
+        for (const next of neighbors) {
+          if (!grid[next] || parent[next] !== -1) continue;
+          parent[next] = cell;
+          queue.push(next);
+        }
+      }
+      if (parent[goal] === -1) return [];
+      const path = [];
+      for (let i=goal; i!==start; i=parent[i]) path.push({x:i%size+.5,z:Math.floor(i/size)+.5});
+      return path.reverse();
+    }
+
+    function moveBot(enemy, dx, dz, travel) {
+      const distance = Math.hypot(dx,dz);
+      if (distance < .001) return false;
+      const fraction = Math.min(1,travel/distance);
+      const x = enemy.x+dx*fraction, z = enemy.z+dz*fraction;
+      if (canMove(x,z,enemy)) {
+        enemy.x = x;
+        enemy.z = z;
+        return true;
+      }
+      return false;
+    }
+
+    function followRoute(enemy, goal, dt) {
+      if (!enemy.path.length && enemy.searchDelay <= 0) {
+        enemy.path = findRoute(world.arena,enemy,goal);
+        enemy.searchDelay = .65;
+      }
+      const point = enemy.path[0] || goal;
+      if (Math.hypot(point.x-enemy.x,point.z-enemy.z) < .12) {
+        enemy.path.shift();
+        return;
+      }
+      if (!moveBot(enemy,point.x-enemy.x,point.z-enemy.z,enemy.speed*dt) && enemy.searchDelay <= 0) enemy.path = [];
+    }
+
+    function updateBot(enemy, dt, range) {
+      const profile = world.profile;
+      enemy.hitFlash = Math.max(0,enemy.hitFlash-dt);
+      enemy.cooldown = Math.max(0,enemy.cooldown-dt);
+      enemy.memory = Math.max(0,enemy.memory-dt);
+      enemy.searchDelay -= dt;
+      enemy.scanDelay -= dt;
+      let seesTarget = visibleTarget(enemy,enemy.target,range);
+      if (!seesTarget) enemy.windup = 0;
+      if (!seesTarget && enemy.scanDelay <= 0) {
+        enemy.target = pickTarget(enemy,range);
+        enemy.scanDelay = profile.scan;
+        seesTarget = Boolean(enemy.target);
+      }
+      if (!seesTarget) {
+        if (enemy.memory > 0 && enemy.lastSeen) {
+          followRoute(enemy,enemy.lastSeen,dt);
+          if (Math.hypot(enemy.lastSeen.x-enemy.x,enemy.lastSeen.z-enemy.z) < .7) enemy.memory = 0;
+        } else {
+          if (enemy.lastSeen) {
+            enemy.lastSeen = null;
+            enemy.path = [];
+            enemy.searchDelay = 0;
+          }
+          const beforeX = enemy.x, beforeZ = enemy.z;
+          patrol(enemy,dt);
+          if (enemy.x === beforeX && enemy.z === beforeZ) {
+            const [x,z] = enemy.route[enemy.nextWaypoint];
+            followRoute(enemy,{x,z},dt);
+          }
+        }
+        return;
+      }
+      const target = enemy.target;
+      enemy.lastSeen = {x:target.x,z:target.z};
+      enemy.memory = profile.memory;
+      enemy.path.length = 0;
+      enemy.searchDelay = 0;
+      if (enemy.windup > 0) {
+        enemy.windup = Math.max(0,enemy.windup-dt);
+        if (enemy.windup === 0) {
+          launchEnemyShot(enemy,target);
+          enemy.cooldown = (world.brawl ? 1.45 : 1.95)*profile.recovery;
+        }
+        return;
+      }
+      if (enemy.cooldown <= 0) {
+        enemy.windup = (world.brawl ? .55 : .7)*profile.windup;
+        return;
+      }
+      const dx = target.x-enemy.x, dz = target.z-enemy.z;
+      const distance = Math.hypot(dx,dz);
+      const {near,far,turnInterval} = enemy.movement;
+      enemy.turnDelay -= dt;
+      if (enemy.turnDelay <= 0) {
+        enemy.strafe *= -1;
+        enemy.turnDelay = turnInterval;
+      }
+      const advance = distance > far ? .85 : distance < near ? -.7 : 0;
+      const travel = enemy.speed*dt/Math.max(1,Math.hypot(advance,1));
+      if (!moveBot(enemy,dx*advance-dz*enemy.strafe,dz*advance+dx*enemy.strafe,travel)) enemy.strafe *= -1;
+    }
+
+    function launchEnemyShot(enemy, target) {
+      const dx = target.x-enemy.x, dz = target.z-enemy.z;
+      const distance = Math.hypot(dx,dz);
+      const life = world.brawl && world.remaining <= 4 ? 7 : 2.4;
+      world.shots.push({x:enemy.x,z:enemy.z,dx:dx/distance,dz:dz/distance,life,owner:enemy});
     }
 
     function stepCombat(dt) {
+      const range = world.brawl ? (world.remaining <= 4 ? world.arena.size : 14) : 9;
       for (const enemy of world.enemies) {
-        if (!enemy.hp) continue;
-        enemy.hitFlash = Math.max(0,enemy.hitFlash-dt);
-        enemy.cooldown = Math.max(0,enemy.cooldown-dt);
-        if (enemy.windup === 0) patrol(enemy,dt);
-        const dx = world.x-enemy.x, dz = world.z-enemy.z;
-        const distance = Math.hypot(dx,dz);
-        const canSee = distance > .001 && distance <= 9 &&
-          nearestCover([enemy.x,.99,enemy.z],[dx,0,dz],1) === 1;
-        if (!canSee) {
-          enemy.windup = 0;
-          continue;
-        }
-        if (enemy.windup > 0) {
-          enemy.windup -= dt;
-          if (enemy.windup > 0) continue;
-          enemy.windup = 0;
-          enemy.cooldown = 1.8;
-          launchEnemyShot(enemy,dx,dz,distance);
-        } else if (enemy.cooldown === 0) enemy.windup = .65;
+        if (enemy.hp) updateBot(enemy,dt,range);
       }
 
+      const {size} = world.arena;
+      const actors = world.brawl ? [world,...world.enemies] : [world];
+      const travel = 7.5*dt;
+      let scoreChanged = false;
       world.shots = world.shots.filter(shot => {
-        const travel = 7.5*dt;
+        if (world.hp <= 0 || world.remaining === 0) return false;
         const origin = [shot.x,.99,shot.z];
         const direction = [shot.dx,0,shot.dz];
         const cover = nearestCover(origin,direction,travel);
-        const player = rayBox(origin,direction,[world.x-.33,0,world.z-.33],[world.x+.33,1.74,world.z+.33],travel);
-        if (status === 'playing' && player <= travel && (cover === travel || player < cover)) {
-          world.hp--;
-          world.damageFlash = .25;
-          updateScore();
-          if (world.hp === 0) endGame('挑战失败 · 生命耗尽');
+        let nearest = cover;
+        let struck = null;
+        for (const actor of actors) {
+          if (!actor.hp || actor === shot.owner) continue;
+          const {x,z} = actor;
+          const distance = rayBox(origin,direction,[x-.33,0,z-.33],[x+.33,1.74,z+.33],nearest);
+          if (distance < nearest || (distance === travel && nearest === travel && !struck)) {
+            struck = actor;
+            nearest = distance;
+          }
+        }
+        if (struck) {
+          struck.hp--;
+          if (struck === world) {
+            world.damageFlash = .25;
+            scoreChanged = true;
+          } else {
+            struck.hitFlash = .15;
+            if (struck.hp === 0) {
+              world.remaining--;
+              scoreChanged = true;
+            }
+          }
           return false;
         }
         if (cover < travel) return false;
         shot.x += shot.dx*travel;
         shot.z += shot.dz*travel;
         shot.life -= dt;
-        return shot.life > 0 && shot.x > 0 && shot.x < arenaSize && shot.z > 0 && shot.z < arenaSize;
+        return shot.life > 0 && shot.x > 0 && shot.x < size && shot.z > 0 && shot.z < size;
       });
+      if (scoreChanged) updateScore();
+      checkCombatResult();
     }
 
     function stepWorld(dt) {
@@ -421,27 +1422,47 @@
       if (keys.has('KeyD')) dx++;
       if (held.has('up')) dz--;
       if (held.has('down')) dz++;
+      if (world.townMode && world.phase === 'buy') { dx = 0; dz = 0; }
       if (keys.has('ArrowLeft')) world.yaw -= dt*2;
       if (keys.has('ArrowRight')) world.yaw += dt*2;
-      const speed = dt*5.5/Math.max(1,Math.hypot(dx,dz));
+      const speed = dt*(world.townMode ? 7.2 : 5.5)/Math.max(1,Math.hypot(dx,dz));
       const sin = Math.sin(world.yaw), cos = Math.cos(world.yaw);
       const x = world.x+(dx*cos-dz*sin)*speed;
       const z = world.z+(dx*sin+dz*cos)*speed;
-      if (canMove(x,world.z)) world.x = x;
-      if (canMove(world.x,z)) world.z = z;
+      const previousX = world.x, previousZ = world.z;
+      stepJump(dt);
+      world.moveX = dx;
+      world.moveZ = dz;
+      if (world.town) {
+        stepTown(x,z,dt);
+      } else {
+        if (canMove(x,world.z)) world.x = x;
+        if (canMove(world.x,z)) world.z = z;
+      }
+      if (world.townMode) stepTownGame(dt);
+      world.moveX = world.x-previousX;
+      world.moveZ = world.z-previousZ;
       world.cooldown = Math.max(0,world.cooldown-dt);
       world.muzzle = Math.max(0,world.muzzle-dt);
       world.hitMarker = Math.max(0,world.hitMarker-dt);
       world.damageFlash = Math.max(0,world.damageFlash-dt);
-      if (keys.has('Space')) firePlayer();
-      if (status === 'playing') stepCombat(dt);
+      if (status === 'playing' && isCombat(active)) stepCombat(dt);
     }
 
     function drawWorld(ctx,w,h,scene,time,cover = false) {
-      ctx.fillStyle = '#6455ad';
+      const {size:arenaSize,tile,obstacles} = scene.arena;
+      if (scene.town) {
+        const sky = ctx.createLinearGradient(0,0,0,h);
+        sky.addColorStop(0,'#7ec4e8');
+        sky.addColorStop(.55,'#cde9f6');
+        sky.addColorStop(1,'#c7af93');
+        ctx.fillStyle = sky;
+      } else {
+        ctx.fillStyle = scene.brawl ? '#284f73' : '#6455ad';
+      }
       ctx.fillRect(0,0,w,h);
       const focal = Math.min(w*.8,h*.97);
-      const cameraX = scene.x, cameraY = eyeHeight, cameraZ = scene.z;
+      const cameraX = scene.x, cameraY = eyeHeight+(scene.y || 0)+(scene.jumpHeight || 0), cameraZ = scene.z;
       const yawSin = Math.sin(scene.yaw), yawCos = Math.cos(scene.yaw);
       const pitchSin = Math.sin(scene.pitch), pitchCos = Math.cos(scene.pitch);
       const near = .12;
@@ -453,7 +1474,6 @@
       function projectPolygon(vertices) {
         const transformed = vertices.map(cameraSpace);
         const clipped = [];
-        // Preserve the visible portion of surfaces that pass through the near plane.
         let previous = transformed.at(-1);
         for (const point of transformed) {
           const visible = point[2] >= near;
@@ -470,35 +1490,55 @@
             points.every(([,y]) => y < 0) || points.every(([,y]) => y > h)) return null;
         return {points,depth:clipped.reduce((sum,p) => sum+p[2],0)/clipped.length};
       }
-      function polygon(points,color) {
+      function screenPoint([x,y,z]) {
+        const point = cameraSpace([x,y,z]);
+        if (point[2]<near) return null;
+        return [w*.5+point[0]*focal/point[2],h*.5-point[1]*focal/point[2]];
+      }
+      function polygon(points,color,seam = false) {
         ctx.beginPath();
         points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
         ctx.closePath();
         ctx.fillStyle = color;
         ctx.fill();
+        if (seam) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = .8;
+          ctx.stroke();
+        }
       }
-      const tile = 2;
       for (let z=0; z<arenaSize; z+=tile) for (let x=0; x<arenaSize; x+=tile) {
         const surface = projectPolygon([[x,0,z],[x+tile,0,z],[x+tile,0,z+tile],[x,0,z+tile]]);
         if (!surface) continue;
-        const color = (x/tile+z/tile)%2 ? '#8a79ea' : '#a294f5';
-        polygon(surface.points,color);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        const light = (x/tile+z/tile)%2;
+        const color = scene.town ? (light ? '#c9b398' : '#d2bc9f') :
+          scene.brawl ? (light ? '#6094af' : '#77afc4') : (light ? '#8a79ea' : '#a294f5');
+        polygon(surface.points,color,true);
       }
       const faces = [];
-      function face(vertices,color) {
+      function face(vertices,color,overlays = null,seam = false) {
         const surface = projectPolygon(vertices);
-        if (surface) faces.push({...surface,color});
+        if (!surface) return null;
+        const pushed = {...surface,color,overlays,seam};
+        faces.push(pushed);
+        return pushed;
       }
-      // Split the boundary into short sections for depth sorting with the obstacles.
-      for (let n=0; n<arenaSize; n+=tile) {
-        const end = n+tile;
-        face([[n,0,0],[end,0,0],[end,.85,0],[n,.85,0]],'#52478e');
-        face([[n,0,arenaSize],[end,0,arenaSize],[end,.85,arenaSize],[n,.85,arenaSize]],'#52478e');
-        face([[0,0,n],[0,0,end],[0,.85,end],[0,.85,n]],'#594d9b');
-        face([[arenaSize,0,n],[arenaSize,0,end],[arenaSize,.85,end],[arenaSize,.85,n]],'#594d9b');
+      function facingFace(vertices,normal,color,overlays = null,seam = false) {
+        const [nx,ny,nz] = normal;
+        const center = vertices.reduce(([a,b,c],[u,v,w]) => [a+u/vertices.length,b+v/vertices.length,c+w/vertices.length],[0,0,0]);
+        if ((cameraX-center[0])*nx+(cameraY-center[1])*ny+(cameraZ-center[2])*nz > 0) {
+          face(vertices,color,overlays,seam);
+        }
+      }
+      if (!scene.town) {
+        // Split the boundary into short sections for depth sorting with the obstacles.
+        for (let n=0; n<arenaSize; n+=tile) {
+          const end = n+tile;
+          face([[n,0,0],[end,0,0],[end,.85,0],[n,.85,0]],'#52478e');
+          face([[n,0,arenaSize],[end,0,arenaSize],[end,.85,arenaSize],[n,.85,arenaSize]],'#52478e');
+          face([[0,0,n],[0,0,end],[0,.85,end],[0,.85,n]],'#594d9b');
+          face([[arenaSize,0,n],[arenaSize,0,end],[arenaSize,.85,end],[arenaSize,.85,n]],'#594d9b');
+        }
       }
       function box(x,y,z,bw,bh,bd,palette,rotation = 0) {
         const cos = Math.cos(rotation), sin = Math.sin(rotation);
@@ -509,10 +1549,214 @@
           [[4,5,6,7],0,[0,1,0]],[[3,2,6,7],1,[sin,0,cos]],[[1,0,4,5],1,[-sin,0,-cos]],
           [[0,3,7,4],2,[-cos,0,sin]],[[2,1,5,6],2,[cos,0,-sin]]
         ];
+        let topFace = null;
         for (const [indices, color, [nx,ny,nz]] of planes) {
           const center = indices.map(i => v[i]).reduce(([a,b,c],[u,v,w]) => [a+u/4,b+v/4,c+w/4],[0,0,0]);
           if ((cameraX-center[0])*nx+(cameraY-center[1])*ny+(cameraZ-center[2])*nz > 0) {
-            face(indices.map(i => v[i]),palette[color]);
+            const pushed = face(indices.map(i => v[i]),palette[color]);
+            if (color===0 && pushed) topFace = pushed;
+          }
+        }
+        return topFace;
+      }
+      if (scene.town) {
+        function groundRect(x,z,width,depth,color) {
+          const surface = projectPolygon([[x,.012,z],[x+width,.012,z],[x+width,.012,z+depth],[x,.012,z+depth]]);
+          if (surface) polygon(surface.points,color);
+        }
+        for (const [x,z,w,d] of [[8,5.3,25.3,24],[58.7,17.3,29.3,29.3],[37.3,80,16,10.7]]) {
+          for (let rz=z; rz<z+d; rz+=4) for (let rx=x; rx<x+w; rx+=4) {
+            groundRect(rx,rz,Math.min(4,x+w-rx),Math.min(4,z+d-rz),'#dec39f');
+          }
+        }
+        // Painted bomb sites and spawn footprints, flat on the ground.
+        for (const [name,site] of Object.entries(town.sites)) {
+          const r = site.radius*.9;
+          const color = name==='A' ? '#e8a75fdd' : '#f2e2bcdd';
+          for (const [gx,gz,gw,gd] of [
+            [site.x-r,site.z-r,r*2,.22],[site.x-r,site.z+r-.22,r*2,.22],
+            [site.x-r,site.z-r,.22,r*2],[site.x+r-.22,site.z-r,.22,r*2]
+          ]) groundRect(gx,gz,gw,gd,color);
+          groundRect(site.x-.45,site.z-.45,.9,.9,'#8a5a38aa');
+          groundRect(site.x-.16,site.z-.16,.32,.32,'#ffe9b6');
+        }
+        for (const [team,list] of Object.entries(town.spawns)) {
+          const xs=list.map(point=>point[0]), zs=list.map(point=>point[1]);
+          const x0=Math.min(...xs)-1.3, z0=Math.min(...zs)-1.3;
+          const w=Math.max(...xs)-x0+1.3, d=Math.max(...zs)-z0+1.3;
+          const color = team==='CT' ? '#6fc6ffcc' : '#ffc14fcc';
+          groundRect(x0,z0,w,.2,color); groundRect(x0,z0+d-.2,w,.2,color);
+          groundRect(x0,z0,.2,d,color); groundRect(x0+w-.2,z0,.2,d,color);
+        }
+        // Road paint, crossings and manhole covers.
+        for (let z=16; z<84; z+=3.4) groundRect(47.7,z,.4,1.6,'#f3e2bd55');
+        for (let z=30; z<64; z+=3.2) groundRect(19.7,z,.32,1.5,'#f3e2bd55');
+        for (let x=60; x<85; x+=3.2) groundRect(x,31.4,1.5,.32,'#f3e2bd55');
+        for (let x=42; x<54; x+=1.4) groundRect(x,14.4,.7,1.1,'#f7eedb88');
+        for (let x=42; x<54; x+=1.4) groundRect(x,82.2,.7,1.1,'#f7eedb88');
+        for (const [gx,gz] of [[46.3,40],[21,43],[64,62]]) groundRect(gx,gz,1.2,1.2,'#5c5347');
+        // Street furniture. All non-collidable decoration.
+        for (const item of town.decor) {
+          const {type,x,z} = item;
+          if (type==='tree') {
+            box(x,0,z,.2,1.7,.2,['#6d5a3b','#56452c','#3d301d']);
+            box(x,1.35,z,1.9,1.5,1.9,['#8ccb72','#5a9a4c','#356b3a']);
+            box(x,2.45,z,1.2,.8,1.2,['#9bd884','#67ab58','#3e7a42']);
+          } else if (type==='lamp') {
+            box(x,0,z,.14,3.4,.14,['#3f414d','#262831','#16171c']);
+            box(x+.38,3.28,z,.6,.12,.6,['#43454f','#2b2d35','#1a1b21']);
+            box(x+.38,3.02,z,.3,.25,.3,['#fff5ce','#ffd36b','#c69738']);
+          } else if (type==='stall') {
+            box(x,2.3,z,3.1,.14,1.9,['#f0d6a4','#b4523e','#7e3028']);
+            box(x-.95,0,z-1.1,.12,2.3,.12,['#6b563d','#4d3d29','#33281b']);
+            box(x+.95,0,z-1.1,.12,2.3,.12,['#6b563d','#4d3d29','#33281b']);
+            box(x-.95,0,z+1.6,.12,2.3,.12,['#6b563d','#4d3d29','#33281b']);
+            box(x+.95,0,z+1.6,.12,2.3,.12,['#6b563d','#4d3d29','#33281b']);
+          } else if (type==='bench') {
+            box(x,0,z,1.7,.12,.6,['#a2764d','#7b5537','#5c3d26']);
+            for (const [lx,lz] of [[-.65,-.2],[.65,-.2],[-.65,.2],[.65,.2]])
+              box(x+lx,0,z+lz,.12,.5,.12,['#4d4034','#332b23','#221d18']);
+          } else if (type==='barrel') {
+            box(x,0,z,.55,.95,.55,['#8a6745','#62462e','#432f1f']);
+          } else if (type==='planter') {
+            box(x,0,z,1.0,.42,1.0,['#a89072','#806c53','#5d4e3c']);
+            box(x,.35,z,.75,.3,.75,['#9fd17c','#6daa56','#42773a']);
+          }
+        }
+        // Props (crates, fountain rim, arch pillars) with clean fountain water overlay
+        for (let idx=0; idx<town.props.length; idx++) {
+          const [x,z,bw,bd,bh,color] = town.props[idx];
+          if (idx === 0) {
+            // Fountain base with water attached to its top face.
+            const fountain = town.fountain;
+            const topFace = box(fountain.x+fountain.w/2,0,fountain.z+fountain.d/2,fountain.w,fountain.h,fountain.d,['#c8b095',color,'#977a63']);
+            if (cameraY > fountain.h) {
+              const water = projectPolygon([
+                [fountain.x+.45,fountain.h+.01,fountain.z+.45],[fountain.x+fountain.w-.45,fountain.h+.01,fountain.z+.45],
+                [fountain.x+fountain.w-.45,fountain.h+.01,fountain.z+fountain.d-.45],[fountain.x+.45,fountain.h+.01,fountain.z+fountain.d-.45]
+              ]);
+              if (water && topFace) topFace.overlays = [{points:water.points,color:'#69a8a6'}];
+            }
+          } else {
+            box(x+bw/2,0,z+bd/2,bw,bh,bd,['#debc92',color,'#8c6d54']);
+          }
+        }
+        // Mid arch beam subdivided into 2 segments
+        box(42.7,3.2,33.7,5.3,.9,1.4,['#dec4a0','#b79372','#a58365']);
+        box(48,3.2,33.7,5.3,.9,1.4,['#dec4a0','#b79372','#a58365']);
+
+        // Subdivided buildings with attached window overlays and back-face-culled pitched roofs
+        const seg = 4;
+        for (const [x,z,bw,bd,bh,wall] of town.buildings) {
+          const sideWall = '#b38d6f';
+          const flatTop = bh < 3 ? '#d8ba96' : '#c18d6d';
+          function addWall(start,length,fixed,isX,normal,color) {
+            const count = Math.max(1,Math.ceil(length/seg));
+            const step = length/count;
+            for (let i=0; i<count; i++) {
+              const s0 = start+i*step, s1 = s0+step;
+              const quad = isX
+                ? [[fixed,0,s0],[fixed,0,s1],[fixed,bh,s1],[fixed,bh,s0]]
+                : [[s0,0,fixed],[s1,0,fixed],[s1,bh,fixed],[s0,bh,fixed]];
+              const overlays = [];
+              if (bh >= 4.5 && step >= 1.6) {
+                const pad = (step-Math.min(1.1,step*.42))/2;
+                const u0 = s0+pad, u1 = s1-pad;
+                for (let wy=1.6; wy+1.1<bh; wy+=2.1) {
+                  const frame = isX
+                    ? [[fixed,wy,u0],[fixed,wy,u1],[fixed,wy+.95,u1],[fixed,wy+.95,u0]]
+                    : [[u0,wy,fixed],[u1,wy,fixed],[u1,wy+.95,fixed],[u0,wy+.95,fixed]];
+                  const glass = isX
+                    ? [[fixed,wy+.1,u0+.1],[fixed,wy+.1,u1-.1],[fixed,wy+.85,u1-.1],[fixed,wy+.85,u0+.1]]
+                    : [[u0+.1,wy+.1,fixed],[u1-.1,wy+.1,fixed],[u1-.1,wy+.85,fixed],[u0+.1,wy+.85,fixed]];
+                  const fp = projectPolygon(frame);
+                  const gp = projectPolygon(glass);
+                  if (fp) overlays.push({points:fp.points,color:'#4f5f53'});
+                  if (gp) overlays.push({points:gp.points,color:'#a3beb8'});
+                }
+              }
+              facingFace(quad,normal,color,overlays.length ? overlays : null,true);
+            }
+          }
+          addWall(x,bw,z,false,[0,0,-1],wall);
+          addWall(x,bw,z+bd,false,[0,0,1],wall);
+          addWall(z,bd,x,true,[-1,0,0],sideWall);
+          addWall(z,bd,x+bw,true,[1,0,0],sideWall);
+
+          if (bh < 3) {
+            // Climbable flat roof subdivided for clean sorting
+            const nx = Math.max(1,Math.ceil(bw/seg)), nz = Math.max(1,Math.ceil(bd/seg));
+            for (let ix=0; ix<nx; ix++) for (let iz=0; iz<nz; iz++) {
+              const x0 = x+ix*bw/nx, x1 = x+(ix+1)*bw/nx;
+              const z0 = z+iz*bd/nz, z1 = z+(iz+1)*bd/nz;
+              facingFace([[x0,bh,z0],[x1,bh,z0],[x1,bh,z1],[x0,bh,z1]],[0,1,0],flatTop,null,true);
+            }
+          } else {
+            // Pitched terracotta roof along the longer axis, subdivided and backface-culled
+            const rise = Math.min(1.6,Math.min(bw,bd)*.24);
+            const peak = bh+rise;
+            if (bw >= bd) {
+              const midZ = z+bd/2, hd = bd/2;
+              const count = Math.max(1,Math.ceil(bw/seg));
+              for (let i=0; i<count; i++) {
+                const x0 = x+i*bw/count, x1 = x+(i+1)*bw/count;
+                facingFace([[x0,bh,z],[x1,bh,z],[x1,peak,midZ],[x0,peak,midZ]],[0,hd,-rise],'#a85d45',null,true);
+                facingFace([[x0,peak,midZ],[x1,peak,midZ],[x1,bh,z+bd],[x0,bh,z+bd]],[0,hd,rise],'#ba7252',null,true);
+              }
+              facingFace([[x,bh,z],[x,bh,z+bd],[x,peak,midZ]],[-1,0,0],sideWall,null,true);
+              facingFace([[x+bw,bh,z],[x+bw,bh,z+bd],[x+bw,peak,midZ]],[1,0,0],sideWall,null,true);
+            } else {
+              const midX = x+bw/2, hw = bw/2;
+              const count = Math.max(1,Math.ceil(bd/seg));
+              for (let i=0; i<count; i++) {
+                const z0 = z+i*bd/count, z1 = z+(i+1)*bd/count;
+                facingFace([[x,bh,z0],[midX,peak,z0],[midX,peak,z1],[x,bh,z1]],[-rise,hw,0],'#a85d45',null,true);
+                facingFace([[midX,peak,z0],[x+bw,bh,z0],[x+bw,bh,z1],[midX,peak,z1]],[rise,hw,0],'#ba7252',null,true);
+              }
+              facingFace([[x,bh,z],[x+bw,bh,z],[midX,peak,z]],[0,0,-1],wall,null,true);
+              facingFace([[x,bh,z+bd],[x+bw,bh,z+bd],[midX,peak,z+bd]],[0,0,1],wall,null,true);
+            }
+          }
+        }
+        // Awnings, balconies, roof vents and chimneys add silhouette detail.
+        for (const [x,z,bw,bd,bh] of town.buildings) {
+          if (bh>=6) {
+            const trim = ['#7e3f36','#2f5b58','#6d5337'][Math.round(x+z)%3];
+            if ((Math.round(x)+Math.round(z))%2===0) {
+              box(x+bw*.5,2.35,z+bd+.55,Math.min(3.4,bw*.5),.14,.95,['#f1d6a2',trim,'#3e2c22']);
+              box(x+bw*.5,3.75,z+bd+.4,1.7,.13,.8,['#d8c3a0','#8d7257','#5f4a38']);
+              box(x+bw*.25,4.2,z+bd+.78,1.6,.1,.1,['#d8c3a0','#8d7257','#5f4a38']);
+              box(x+bw*.2,3.9,z+bd+.38,.3,.26,.3,['#f2d39b','#b4543e','#7e3028']);
+            }
+            const peak = bh+Math.min(1.6,Math.min(bw,bd)*.24);
+            box(x+bw*.5,peak-.05,z+bd*.5,.8,1.1,.8,['#c9a486','#9b6f54','#6f4d3b']);
+            if (bw>12) box(x+bw*.78,peak,z+bd*.32,.7,.7,.7,['#aab4bb','#6d7a83','#4b555c']);
+          } else if (bh<3) {
+            box(x+bw*.72,bh,z+bd*.65,.7,.5,.7,['#c0b3a0','#988873','#6d6052']);
+          }
+        }
+        // Subdivided ramps with attached stripe and chevron overlays
+        for (const {x,z,w,d,height} of town.ramps) {
+          const end = z+d, right = x+w;
+          facingFace([[x,0,z],[x,0,end],[x,height,z]],[-1,0,0],'#89765b');
+          facingFace([[right,0,z],[right,0,end],[right,height,z]],[1,0,0],'#89765b');
+          const steps = 3;
+          for (let i=0; i<steps; i++) {
+            const t0 = i/steps, t1 = (i+1)/steps;
+            const z0 = z+t0*d, z1 = z+t1*d;
+            const y0 = height*(1-t0), y1 = height*(1-t1);
+            const overlays = [];
+            const stripe = (a,b) => {
+              const p = projectPolygon([[a,y0,z0],[b,y0,z0],[b,y1,z1],[a,y1,z1]]);
+              if (p) overlays.push({points:p.points,color:'#ffdc80'});
+            };
+            stripe(x+.10,x+.22);
+            stripe(right-.22,right-.10);
+            const zm = (z0+z1)/2, ym = (y0+y1)/2;
+            const zt = zm-.42, yt = ym+height*.42/d;
+            const arrow = projectPolygon([[x+w*.34,ym,zm],[x+w*.66,ym,zm],[x+w*.5,yt,zt]]);
+            if (arrow) overlays.push({points:arrow.points,color:'#fff1bf'});
+            facingFace([[x,y0,z0],[right,y0,z0],[right,y1,z1],[x,y1,z1]],[0,d,height],'#bd9665',overlays,true);
           }
         }
       }
@@ -522,10 +1766,11 @@
       for (const enemy of scene.enemies) {
         if (!enemy.hp) continue;
         const {x,z} = enemy;
-        const facing = Math.atan2(cameraX-x,cameraZ-z);
+        const facing = scene.townMode ? (enemy.yaw || 0) : enemyFacing(enemy,scene);
         const fx = Math.sin(facing), fz = Math.cos(facing);
         const rx = fz, rz = -fx;
         const body = enemy.hitFlash > 0 ? ['#fff5cf','#ffdd9b','#f79780'] :
+          scene.townMode ? (enemy.team==='CT' ? ['#d8ebff','#4f96d8','#2b5f9d'] : ['#ffe0b5','#e29444','#a95e1d']) :
           enemy.windup > 0 ? ['#ffe395','#f48e45','#b94660'] : ['#ffb0bc','#e55078','#9d345f'];
         box(x,.35,z,.66,.81,.62,body,facing);
         box(x,1.16,z,.63,.58,.61,body,facing);
@@ -545,35 +1790,211 @@
           if (surface) faces.push({points:surface.points,color,depth:cameraSpace([barX,2,barZ])[2]});
         };
         bar(-.43,.43,1.94,2.09,'#252044');
-        for (let i=0; i<enemy.hp; i++) {
-          const left = -.39+i*.4;
-          bar(left,left+.36,1.975,2.055,enemy.windup > 0 ? '#ffd45f' : '#ff758e');
+        if (scene.townMode) {
+          const fraction = enemy.hp/(enemy.maxHp||15);
+          bar(-.39,-.39+.78*fraction,1.975,2.055,enemy.team==='CT' ? '#6fc6ff' : '#ffc14f');
+          if (enemy.team!==scene.team) bar(-.39,-.39+.78*fraction,1.975,1.99,'#ffffff88');
+          const maxMag = WEAPONS[enemy.weapon]?.mag || 1;
+          const ammoFraction = enemy.reloading>0
+            ? 1-Math.min(1,enemy.reloading/(enemy.reloadTotal||1))
+            : Math.min(1,(enemy.mag||0)/maxMag);
+          bar(-.43,.43,1.86,1.925,'#1a1c22');
+          bar(-.40,-.40+.8*ammoFraction,1.868,1.917,enemy.reloading>0 ? '#ffd45f' : '#a8d7ff');
+          if (scene.bomb?.state==='carried' && scene.bomb.carrier===enemy.id) {
+            box(x,1.9,z,.2,.2,.16,['#fff1a5','#ffc83f','#c88917'],facing);
+          }
+        } else {
+          for (let i=0; i<enemy.hp; i++) {
+            const left = -.39+i*.4;
+            bar(left,left+.36,1.975,2.055,enemy.windup > 0 ? '#ffd45f' : '#ff758e');
+          }
         }
       }
       for (const shot of scene.shots) {
         box(shot.x,.94,shot.z,.105,.1,.36,['#fff8b2','#ffc857','#fb7d40'],Math.atan2(shot.dx,shot.dz));
       }
-      faces.sort((a,b) => b.depth-a.depth);
-      faces.forEach(({points,color}) => polygon(points,color));
-      if (!cover) {
-        const size = Math.min(w*.24,h*.18,102);
-        const gunX = w*.57, gunY = h-size*.86+(scene.muzzle > 0 ? size*.08 : 0);
-        const gunPoint = ([x,y]) => [gunX+x*size,gunY+y*size];
-        polygon([[.23,.42],[.6,.32],[1.13,1],[.65,1.2],[.28,.88]].map(gunPoint),'#273253');
-        polygon([[0,.23],[.22,0],[.47,0],[.85,.38],[.57,.63],[.25,.48]].map(gunPoint),'#7888ba');
-        polygon([[0,.23],[.25,.48],[.57,.63],[.57,.46],[.25,.29]].map(gunPoint),'#414e79');
-        polygon([[.22,0],[.47,0],[.48,.19],[.23,.21]].map(gunPoint),'#252e51');
-        if (scene.muzzle > 0) {
-          polygon([[.31,.09],[.06,-.09],[.25,-.12],[.22,-.34],[.38,-.18],[.58,-.27],[.49,-.06],[.61,.01]].map(gunPoint),'#ffdf76');
+      if (scene.townMode && scene.bomb) {
+        const bomb = scene.bomb;
+        if (bomb.state==='planted') {
+          const hot = Math.floor(time*(bomb.timer<12?6:2.5))%2;
+          box(bomb.x,.01,bomb.z,.42,.32,.36,hot ? ['#ffd9b8','#ff725c','#b53a2c'] : ['#ffc1a1','#d9523f','#8e2c22']);
+          box(bomb.x,.33,bomb.z,.2,.12,.2,['#ffe6a6','#c9a24c','#8a6c2c']);
+        } else if (bomb.state==='dropped') {
+          box(bomb.x,.01,bomb.z,.34,.24,.3,['#ffe3a1','#c99a3f','#8d6a25']);
         }
-        if (scene.damageFlash > 0) {
+      }
+      faces.sort((a,b) => b.depth-a.depth);
+      faces.forEach(({points,color,seam,overlays}) => {
+        polygon(points,color,seam);
+        if (overlays) for (const o of overlays) polygon(o.points,o.color);
+      });
+      if (scene.townMode) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const visible = (x,z) => {
+          const dist = Math.hypot(x-cameraX,z-cameraZ);
+          if (dist<1) return false;
+          const cover = scene.arena.obstacles.reduce((nearest,[ox,oz,ow,od,oh]) => Math.min(nearest,
+            rayBox([cameraX,eyeHeight,cameraZ],[x-cameraX,0,z-cameraZ],[ox,0,oz],[ox+ow,oh,oz+od],dist)),dist);
+          return cover >= dist-.15;
+        };
+        for (const callout of town.callouts) {
+          if (Math.hypot(callout.x-cameraX,callout.z-cameraZ)>48 || !visible(callout.x,callout.z,2)) continue;
+          const point = screenPoint([callout.x,1.9,callout.z]);
+          if (!point || point[0]<0 || point[0]>w || point[1]<0 || point[1]>h) continue;
+          ctx.font = `bold ${Math.max(10,Math.min(15,w*.018))}px system-ui`;
+          ctx.fillStyle = '#f5e9d3aa';
+          ctx.strokeStyle = '#30241977';
+          ctx.lineWidth = 2;
+          ctx.strokeText(callout.name,point[0],point[1]);
+          ctx.fillText(callout.name,point[0],point[1]);
+        }
+        for (const [name,sites] of Object.entries(town.sites)) {
+          if (!visible(sites.x,sites.z,3)) continue;
+          const point = screenPoint([sites.x,3.4,sites.z]);
+          if (!point || point[0]<0 || point[0]>w || point[1]<0 || point[1]>h) continue;
+          ctx.font = `bold ${Math.max(16,Math.min(34,w*.047))}px system-ui`;
+          ctx.fillStyle = '#ffe3a1dd';
+          ctx.strokeStyle = '#4b3620';
+          ctx.lineWidth = 3;
+          ctx.strokeText(name,point[0],point[1]);
+          ctx.fillText(name,point[0],point[1]);
+        }
+        ctx.textAlign = 'start';
+      }
+      if (scene.tracers?.length) {
+        for (const tracer of scene.tracers) {
+          const a = screenPoint([tracer.x1,1.05,tracer.z1]);
+          const b = screenPoint([tracer.x2,1.05,tracer.z2]);
+          if (!a || !b) continue;
+          ctx.strokeStyle = tracer.team==='CT' ? '#bfe8ffaa' : '#ffe2a0aa';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(a[0],a[1]);
+          ctx.lineTo(b[0],b[1]);
+          ctx.stroke();
+        }
+      }
+      if (!cover && !scene.playerDead) {
+        const size = Math.min(w*.28,h*.23,132);
+        const bob = Math.sin(time*11)*Math.min(.018,(Math.abs(scene.moveX||0)+Math.abs(scene.moveZ||0))*.006);
+        const jumpBob = Math.min(.14,(scene.jumpHeight||0)*.055);
+        const recoil = Math.min(1,scene.muzzle/.09);
+        const gunX = w*.52+size*recoil*.04;
+        const gunY = h-size*1.01+size*(recoil*.075+bob+jumpBob);
+        const shape = (color,vertices) => polygon(vertices.map(([x,y]) => [gunX+x*size,gunY+y*size]),color);
+
+        // Grip, trigger guard and trigger.
+        shape('#1a2341',[[.52,.57],[.8,.48],[1.02,.96],[.91,1.14],[.68,1.15],[.52,.91],[.49,.69]]);
+        shape('#35446c',[[.6,.61],[.76,.57],[.94,.95],[.86,1.05],[.72,.99],[.6,.83]]);
+        shape('#596a94',[[.67,.68],[.8,.72],[.82,.76],[.68,.72]]);
+        shape('#596a94',[[.71,.78],[.84,.82],[.86,.86],[.72,.82]]);
+        shape('#1a2341',[[.26,.41],[.66,.53],[.67,.75],[.59,.85],[.41,.82],[.27,.65]]);
+        shape('#8274ce',[[.31,.52],[.61,.59],[.6,.74],[.55,.78],[.44,.76],[.34,.63]]);
+        shape('#252f51',[[.49,.54],[.55,.56],[.53,.7],[.47,.74],[.43,.71],[.47,.66]]);
+
+        if (scene.townMode) {
+          if (scene.weapon==='rifle') {
+            shape('#1d2745',[[.79,.45],[1.16,.66],[1.09,.9],[.76,.73]]);
+            shape('#4d5e8d',[[.8,.54],[1.07,.7],[1.03,.77],[.78,.62]]);
+            shape('#222c4c',[[-.37,.25],[-.05,.3],[-.03,.17],[-.31,.14]]);
+            shape('#8fa6da',[[-.35,.235],[-.06,.275],[-.06,.245],[-.33,.205]]);
+          } else if (scene.weapon==='smg') {
+            shape('#2f3f66',[[.55,.76],[.74,.83],[.71,1.02],[.52,.96]]);
+            shape('#232f50',[[-.15,.24],[-.03,.26],[-.02,.15],[-.13,.13]]);
+            shape('#7f94c8',[[-.13,.235],[-.04,.25],[-.04,.22],[-.11,.205]]);
+          }
+        }
+        // Slide, front cap, grip grooves and raised sights.
+        shape('#39466e',[[.08,.34],[.3,.14],[.83,.38],[.9,.56],[.71,.66],[.17,.49]]);
+        shape('#b5c6ef',[[.08,.25],[.29,.08],[.81,.31],[.87,.39],[.67,.53]]);
+        shape('#6578ab',[[.08,.25],[.67,.53],[.87,.39],[.85,.55],[.69,.64],[.08,.38]]);
+        shape('#293653',[[.08,.25],[.29,.08],[.29,.22],[.08,.38]]);
+        shape('#111b34',[[.13,.26],[.24,.17],[.24,.22],[.13,.31]]);
+        shape('#8ea4d8',[[.14,.39],[.68,.58],[.68,.61],[.14,.42]]);
+        for (let i=0;i<4;i++) {
+          const x = .45+i*.046, y = .444+i*.021;
+          shape('#3b4b74',[[x,y],[x+.022,y+.01],[x+.021,y+.077],[x,y+.068]]);
+        }
+        shape('#253150',[[.2,.145],[.25,.108],[.25,.06],[.2,.092]]);
+        shape('#66f1db',[[.2,.092],[.25,.06],[.27,.066],[.22,.102]]);
+        shape('#273453',[[.66,.325],[.74,.277],[.74,.243],[.66,.292]]);
+        if (recoil > .28) {
+          shape('#ffb74f',[[.17,.24],[-.03,.2],[.035,.127],[-.035,-.008],[.1,.061],[.16,-.03],[.18,.105],[.27,.08]]);
+          shape('#fff3a5',[[.17,.22],[.018,.166],[.086,.142],[.064,.076],[.13,.119],[.193,.084]]);
+        }
+        if ((scene.damageFlash||scene.dmgFlash) > 0) {
           ctx.strokeStyle = '#ff607daa';
           ctx.lineWidth = 9;
           ctx.strokeRect(3,3,w-6,h-6);
         }
-        const color = scene.hitMarker > 0 ? '#ffdf76' : '#fff';
+        const color = scene.hitMarker > 0 ? (scene.headHit ? '#ff72a3' : '#ffdf76') : '#fff';
         rounded(ctx,w/2-7,h/2-1,14,2,1,color);
         rounded(ctx,w/2-1,h/2-7,2,14,1,color);
+        if (scene.hitMarker > 0 && scene.headHit) {
+          const label = scene.townMode ? '头部命中' : '头部命中 ×2';
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          rounded(ctx,w/2-59,h/2-38,118,22,8,'#252044');
+          ctx.fillStyle = '#ffd4e3';
+          ctx.fillText(label,w/2,h/2-27);
+        }
+      }
+    }
+
+    function drawTownMap() {
+      const canvas = ui.townMap;
+      if (!canvas || !world?.town) return;
+      const ctx = canvas.getContext('2d');
+      const scale = canvas.width/town.size;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = '#754c43';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      const rect = (x,z,w,d,color) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(x*scale,z*scale,w*scale,d*scale);
+      };
+      for (const [x,z,w,d,color] of town.radarGround) rect(x,z,w,d,color);
+      for (const [x,z,w,d] of town.buildings) rect(x,z,w,d,'#754c43');
+      for (const [x,z,w,d] of town.props) rect(x,z,w,d,'#9c735a');
+      for (const ramp of town.ramps) rect(ramp.x,ramp.z,ramp.w,ramp.d,'#d6a653');
+      // Site outlines and spawn footprints.
+      for (const [name,site] of Object.entries(town.sites)) {
+        const r = site.radius*1.1;
+        ctx.strokeStyle = '#f4dfb8'; ctx.lineWidth = 2;
+        ctx.strokeRect((site.x-r)*scale,(site.z-r)*scale,r*2*scale,r*2*scale);
+        ctx.fillStyle = '#f6eddc';
+        ctx.font = `bold ${Math.round(Math.max(13,scale*5.2))}px system-ui`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(name,site.x*scale,site.z*scale);
+      }
+      for (const [team,list] of Object.entries(town.spawns)) {
+        const xs=list.map(point=>point[0]), zs=list.map(point=>point[1]);
+        const x0=Math.min(...xs)-1.6, z0=Math.min(...zs)-1.6;
+        const w=Math.max(...xs)-x0+1.6, d=Math.max(...zs)-z0+1.6;
+        ctx.strokeStyle = '#ec8355'; ctx.lineWidth = 2;
+        ctx.strokeRect(x0*scale,z0*scale,w*scale,d*scale);
+        ctx.fillStyle = '#ffd9bd';
+        ctx.font = `bold ${Math.max(6,Math.round(scale*2.4))}px system-ui`;
+        ctx.fillText(`${team} 出生地`,(x0+w/2)*scale,(z0+d/2)*scale);
+      }
+      ctx.fillStyle = '#fff1c9';
+      ctx.font = `bold ${Math.max(6,Math.round(scale*2.2))}px system-ui`;
+      ctx.fillText('香蕉道',20*scale,56*scale);
+      ctx.fillText('中路',48*scale,50*scale);
+      ctx.fillText('公寓',72*scale,68*scale);
+      for (const bot of world.enemies||[]) {
+        if (bot.hp<=0 || bot.team===world.team) continue;
+        ctx.fillStyle = bot.team==='CT'?'#74c8ff':'#f3a650';
+        ctx.beginPath(); ctx.arc(bot.x*scale,bot.z*scale,2.6,0,Math.PI*2); ctx.fill();
+      }
+      const px=world.x*scale,pz=world.z*scale;
+      ctx.save(); ctx.translate(px,pz); ctx.rotate(world.yaw);
+      ctx.fillStyle='#8dffdf'; ctx.beginPath(); ctx.moveTo(0,-6); ctx.lineTo(4,4); ctx.lineTo(0,2); ctx.lineTo(-4,4); ctx.closePath(); ctx.fill(); ctx.restore();
+      if (world.bomb && world.bomb.state!=='carried') {
+        ctx.fillStyle=world.bomb.state==='planted'?'#ff4545':'#ffcf57';
+        ctx.beginPath();ctx.arc(world.bomb.x*scale,world.bomb.z*scale,4,0,Math.PI*2);ctx.fill();
       }
     }
 
@@ -582,7 +2003,15 @@
         ui.score.textContent = `得分 ${snake.points}　最高分 ${best}`;
         return;
       }
-      ui.score.textContent = `剩余敌人 ${world.remaining} / ${world.enemies.length}`;
+      if (world.town) {
+        ui.score.textContent = `T ${world.roundsT} : ${world.roundsCT} CT　第 ${world.round} 回合　WASD · 空格跳 · E 安包/拆包 · R 换弹`;
+        updateTownHud();
+        return;
+      }
+      ui.score.textContent = world.brawl
+        ? `存活 ${world.remaining+(world.hp > 0 ? 1 : 0)} / ${world.enemies.length+1}　你的击败数 ${world.kills}`
+        : `剩余敌人 ${world.remaining} / ${world.enemies.length}`;
+      ui.score.textContent += `　难度 ${world.profile.label}`;
       ui.healthValue.textContent = `${world.hp} / ${maxHealth}`;
       ui.healthMeter.style.setProperty('--health',`${world.hp/maxHealth*100}%`);
       ui.healthMeter.classList.toggle('low',world.hp <= 2);
@@ -618,11 +2047,14 @@
           status = 'ready';
           showVeil('吃苹果，别撞到墙或自己','开始游戏');
         }
+      } else if (active === 'town') {
+        startTownRound();
+        return;
       } else {
         newWorld();
         if (!play) {
           status = 'ready';
-          showVeil('击败 8 个方块敌人','开始对战');
+          showVeil(world.brawl ? '与 24 个人机混战，活到最后' : '击败 8 个方块敌人',world.brawl ? '开始乱斗' : '开始对战');
         }
       }
       updateScore();
@@ -635,6 +2067,7 @@
     }
 
     function openGame(name) {
+      exitTownLock();
       active = name;
       const isSnake = name === 'snake';
       ui.lobby.hidden = true;
@@ -642,11 +2075,18 @@
       ui.stage.classList.toggle('snake',isSnake);
       ui.pad.hidden = !isSnake;
       ui.joy.hidden = isSnake;
-      ui.fire.hidden = isSnake;
-      ui.combatHud.hidden = isSnake;
-      ui.gameTitle.textContent = isSnake ? '贪吃蛇' : '3D 方块试炼';
+      ui.fire.hidden = !(isCombat(name) || name === 'town');
+      ui.jump.hidden = !is3D(name);
+      ui.townRadar.hidden = name !== 'town';
+      ui.townHud.hidden = name !== 'town';
+      ui.ammoHud.hidden = name !== 'town';
+      ui.townAction.hidden = true;
+      ui.difficulty.hidden = !isCombat(name);
+      ui.combatHud.hidden = !isCombat(name);
+      ui.gameTitle.textContent = {snake:'贪吃蛇',world:'3D 方块试炼',brawl:'3D 方块乱斗',town:'炼狱小镇 · 爆破'}[name];
       ui.instructions.textContent = isSnake ? '电脑用方向键或 WASD，手机在棋盘滑动或点方向按钮。' :
-        '电脑用 WASD 移动，按住鼠标左键拖动转视角，单击或按空格开火。手机用左侧摇杆移动，滑动画面调整视角，点右侧按钮开火。';
+        name === 'town' ? '电脑：点击画面锁定鼠标，左键开火，R 换弹，空格跳跃，按住 E 安包/拆包，Esc 释放鼠标。手机：摇杆、滑动转向、按钮开火/换弹/跳跃/安包拆包。' :
+        '电脑 WASD 移动，空格跳跃，鼠标左键拖动视角，点击画面开火。手机摇杆移动，滑动转向，右下角跳跃/开火。';
       resetGame();
       window.scrollTo(0,0);
       ui.gameTitle.focus({preventScroll:true});
@@ -654,7 +2094,7 @@
 
     function syncPage() {
       const name = location.hash.slice(1);
-      if (name === 'snake' || name === 'world') {
+      if (name === 'snake' || is3D(name)) {
         if (name !== active) openGame(name);
         return;
       }
@@ -695,7 +2135,19 @@
             drawSnake(w,h);
           } else {
             if (status === 'playing') stepWorld(dt);
-            drawWorld(context,w,h,world,time/1000);
+            let view = world;
+            if (active === 'town' && world.townMode) {
+              if (world.dead) {
+                if (!world.spectateBot || world.spectateBot.hp <= 0) {
+                  world.spectateBot = world.bots.find(bot => bot.team === world.team && bot.hp > 0) || null;
+                }
+                if (world.spectateBot) {
+                  view = {...world,x:world.spectateBot.x,z:world.spectateBot.z,yaw:world.spectateBot.yaw,pitch:.04,y:0,jumpHeight:0,playerDead:true};
+                } else view = {...world,playerDead:true};
+              }
+              drawTownMap();
+            }
+            drawWorld(context,w,h,view,time/1000);
           }
         }
       }
@@ -738,13 +2190,28 @@
 
     ui.gameCanvas.addEventListener('pointerdown',event => {
       if (!active || status !== 'playing' || event.button !== 0 || swipe) return;
+      if (active === 'town' && world?.townMode && event.pointerType === 'mouse') {
+        if (world.phase === 'action' && !world.dead) {
+          if (document.pointerLockElement !== ui.gameCanvas) {
+            requestTownLock();
+            swipe = {id:event.pointerId,x:event.clientX,y:event.clientY,drag:0};
+            try { ui.gameCanvas.setPointerCapture(event.pointerId); } catch {}
+          }
+          world.trigger = true;
+          fireTown();
+          return;
+        }
+        swipe = {id:event.pointerId,x:event.clientX,y:event.clientY,drag:0};
+        try { ui.gameCanvas.setPointerCapture(event.pointerId); } catch {}
+        return;
+      }
       swipe = {id:event.pointerId,x:event.clientX,y:event.clientY,drag:0};
       ui.gameCanvas.setPointerCapture(event.pointerId);
     });
     ui.gameCanvas.addEventListener('pointermove',event => {
       if (!swipe || swipe.id !== event.pointerId) return;
       const x = event.clientX-swipe.x, y = event.clientY-swipe.y;
-      if (active === 'world') {
+      if (is3D(active)) {
         swipe.drag += Math.hypot(x,y);
         world.yaw += x*.008;
         world.pitch = clamp(world.pitch+y*.008,-.72,.9);
@@ -756,23 +2223,65 @@
       swipe.y = event.clientY;
     });
     ui.gameCanvas.addEventListener('pointerup',event => {
-      if (active === 'world' && swipe?.id === event.pointerId && event.pointerType === 'mouse' && swipe.drag < 5 &&
+      if (active === 'town' && world?.townMode) {
+        world.trigger = false;
+        return;
+      }
+      if (isCombat(active) && swipe?.id === event.pointerId && event.pointerType === 'mouse' && swipe.drag < 5 &&
           Math.hypot(event.clientX-swipe.x,event.clientY-swipe.y) < 5) firePlayer();
     });
     for (const type of ['pointerup','pointercancel','lostpointercapture']) {
-      ui.gameCanvas.addEventListener(type,event => { if (swipe?.id === event.pointerId) swipe = null; });
+      ui.gameCanvas.addEventListener(type,event => { if (active === 'town' && world?.townMode) world.trigger = false; if (swipe?.id === event.pointerId) swipe = null; });
     }
 
-    ui.fire.addEventListener('click',() => {
-      firePlayer();
+    ui.fire.addEventListener('pointerdown', event => {
+      if (active === 'town' && world?.townMode) {
+        event.preventDefault();
+        world.trigger = true;
+        try { ui.fire.setPointerCapture(event.pointerId); } catch {}
+        fireTown();
+      }
+    });
+    for (const type of ['pointerup','pointercancel']) {
+      ui.fire.addEventListener(type, () => { if (world?.townMode) world.trigger = false; });
+    }
+    ui.fire.addEventListener('click', () => {
+      if (active !== 'town') firePlayer();
       ui.gameTitle.focus({preventScroll:true});
     });
+    ui.jump.addEventListener('click', () => {
+      jumpPlayer();
+      ui.gameTitle.focus({preventScroll:true});
+    });
+    ui.townAction.addEventListener('pointerdown', event => {
+      if (active === 'town' && world?.townMode) {
+        event.preventDefault();
+        world.actionHold = true;
+        try { ui.townAction.setPointerCapture(event.pointerId); } catch {}
+      }
+    });
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+      ui.townAction.addEventListener(type, () => { if (world?.townMode) world.actionHold = false; });
+    }
+    ui.reloadBtn.addEventListener('click', () => startTownReload());
+    ui.teamT.addEventListener('click', () => switchTownTeam('T'));
+    ui.teamCT.addEventListener('click', () => switchTownTeam('CT'));
+    for (const button of buyButtons) button.addEventListener('click', () => buyTownItem(button.dataset.buy));
     window.addEventListener('keydown',event => {
       if (!active || event.ctrlKey || event.altKey || event.metaKey) return;
-      if (event.code === 'Space' && active === 'world' && status === 'playing' && !document.activeElement?.closest('button')) {
+      if (event.code === 'Space' && is3D(active) && status === 'playing' && !['SELECT','INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) {
         event.preventDefault();
-        keys.add('Space');
-        if (!event.repeat) firePlayer();
+        if (!event.repeat) jumpPlayer();
+        return;
+      }
+      if (event.code === 'KeyR' && active === 'town' && status === 'playing') {
+        event.preventDefault();
+        startTownReload();
+        return;
+      }
+      if (event.code === 'KeyE' && active === 'town' && status === 'playing') {
+        event.preventDefault();
+        keys.add('KeyE');
         return;
       }
       if (!controls[event.code]) return;
@@ -788,11 +2297,15 @@
     tiles.forEach(tile => tile.addEventListener('click',() => { location.hash = tile.dataset.game; }));
     window.addEventListener('hashchange',syncPage);
     ['brand','homeButton','back'].forEach(id => byId(id).addEventListener('click',goHome));
+    ui.difficulty.addEventListener('change',() => {
+      if (isCombat(active) && status === 'ready') resetGame();
+    });
     byId('restart').addEventListener('click',() => {
       resetGame(true);
       ui.gameTitle.focus({preventScroll:true});
     });
-    ui.action.addEventListener('click',() => {
+    ui.action.addEventListener('click', () => {
+      if (active === 'town' && world?.townMode && world.phase === 'end') { nextTownRound(); return; }
       if (active === 'snake' && status === 'ready') startSnake();
       else {
         resetGame(true);
@@ -806,6 +2319,25 @@
         else await ui.player.requestFullscreen();
       } catch { ui.fullscreen.hidden = true; }
     });
+    document.addEventListener('pointerlockerror',() => {
+      townLockFailed = true;
+      updateLockHint();
+    });
+    document.addEventListener('pointerlockchange',() => {
+      if (document.pointerLockElement === ui.gameCanvas) {
+        swipe = null;
+      } else if (world?.townMode) {
+        world.trigger = false;
+        world.actionHold = false;
+      }
+      updateLockHint();
+    });
+    document.addEventListener('mousemove', event => {
+      if (document.pointerLockElement !== ui.gameCanvas || active !== 'town' || !world?.townMode) return;
+      const mx = event.movementX || 0, my = event.movementY || 0;
+      world.yaw += mx*.0023;
+      world.pitch = clamp(world.pitch+my*.0021,-.72,.9);
+    });
     document.addEventListener('fullscreenchange',() => {
       ui.fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
     });
@@ -813,8 +2345,16 @@
     snakeCover();
     const cover = byId('worldCover');
     drawWorld(cover.getContext('2d'),cover.width,cover.height,{
-      x:10.5,z:7.65,yaw:0,pitch:.09,enemies:makeEnemies(),shots:[]
+      ...createWorld('world'),z:7.65,pitch:.09
     },1.8,true);
+    const brawlCover = byId('brawlCover');
+    drawWorld(brawlCover.getContext('2d'),brawlCover.width,brawlCover.height,{
+      ...createWorld('brawl'),x:8,z:7.9,yaw:Math.PI/2,pitch:.12
+    },2.5,true);
+    const townCover = byId('townCover');
+    drawWorld(townCover.getContext('2d'),townCover.width,townCover.height,{
+      ...createTown(),x:46,z:72,y:1.4,yaw:0,pitch:.06
+    },0,true);
     syncPage();
     requestAnimationFrame(frame);
   </script>
